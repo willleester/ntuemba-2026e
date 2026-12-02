@@ -282,6 +282,7 @@ h3.sub{font-size:19px;font-weight:900;margin:40px 0 14px}
 .plan dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .plan dt{color:var(--muted)}
 .plan dd{margin:0;font-weight:700;text-align:right}
+.plan dd .tt{display:block;margin-top:2px;font-family:var(--f-num);font-size:15px;font-weight:600;color:var(--flame-ink);white-space:nowrap}
 .plan dd.no{color:#C0341B}
 .plan .hint{font-size:13px;color:var(--muted);margin:12px 0 0}
 /* 我的安排：榮譽標記、慶功宴提醒、優惠票提醒 */
@@ -1715,7 +1716,12 @@ if (DATA.plan) {
       ? `<div class="alert"><span>⚠ ${st === "" ? "你還沒報名慶功宴！" : "慶功宴還沒確定要不要來？"}請在 <b>${PARTY.due}前</b>回覆，方便先跟餐廳確認桌次。</span><a class="btn" href="${PARTY.url}">馬上報名 →</a></div>` : "";
     const byTrain = /團體搭乘/.test(p.go + p.back);
     card.innerHTML = `<div class="who">${p.n}${GOBI[p.n] ? `<em class="gobi">${GOBI[p.n]}</em>` : ""}<span>${p.team}</span></div>${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}${alert}<dl>${
-      rows.map(([k, f]) => `<div><dt>${k}</dt><dd${NO.test(p[f]) ? ' class="no"' : ""}>${p[f]}</dd></div>`).join("")
+      rows.map(([k, f]) => {
+        // 搭團體台鐵的人，多顯示車次時間（大家最常問）
+        const tt = f === "go" && /408/.test(p[f]) ? "07:20 臺北開 → 09:35 到花蓮"
+          : f === "back" && /419/.test(p[f]) ? "13:53 花蓮開 → 16:20 到臺北" : "";
+        return `<div><dt>${k}</dt><dd${NO.test(p[f]) ? ' class="no"' : ""}>${p[f]}${tt ? `<small class="tt">${tt}</small>` : ""}</dd></div>`;
+      }).join("")
     }${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
     try { localStorage.setItem("planWho", p.n); } catch (e) {}
   };
