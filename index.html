@@ -92,6 +92,12 @@ section.block{padding-block:72px 24px;scroll-margin-top:60px}
 .card h3{font-size:22px;font-weight:900;color:var(--fg);margin:2px 0 12px}
 .items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .items li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:baseline}
+/* 比賽兩天：時間表「進行中／下一個」 */
+.live-tag{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:999px;font-style:normal;font-size:12px;font-weight:900;vertical-align:2px;letter-spacing:.04em}
+.live-tag.now{background:var(--flame);color:#fff}
+.live-tag.next{background:var(--sky);color:var(--blue)}
+li.live-now{outline:2.5px solid var(--flame);outline-offset:3px;border-radius:8px;background:rgba(255,90,31,.07)}
+li.live-next{outline:1.5px dashed var(--blue);outline-offset:3px;border-radius:8px}
 .items .t{font-family:var(--f-num);font-weight:600;font-size:17px;color:var(--blue);font-variant-numeric:tabular-nums}
 .items .t .tbd{font-family:var(--f-body);font-size:11px}
 .items .d small{display:block;color:var(--muted);font-size:13px}
@@ -2031,7 +2037,8 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
       <button type="button" role="tab" data-day="6">12/6（日）<small>比賽・返程</small></button></div>`);
     document.querySelectorAll(".m-tabs button").forEach(b => b.addEventListener("click", () => setDay(b.dataset.day)));
     // 12/6 當天（台灣時間）起預設顯示 12/6，之前顯示 12/5
-    setDay(Date.now() >= new Date("2026-12-06T00:00:00+08:00").getTime() ? "6" : "5");
+    const simNow = location.search.match(/[?&]now=(2026-12-0[56])/);   // ?now= 測試時間也決定預設分頁
+    setDay(simNow ? (simNow[1].endsWith("6") ? "6" : "5") : Date.now() >= new Date("2026-12-06T00:00:00+08:00").getTime() ? "6" : "5");
   }
   // 團隊：每個小標題（執行團隊、各隊隊長、贊助夥伴、各組人數與隊員）各自收成一列
   const teamBody = document.querySelector("#team > .mbody");
@@ -2063,6 +2070,55 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
   const copy = () => { dst.innerHTML = src.innerHTML; };
   copy();
   setInterval(copy, 1000);
+})();
+/* 比賽兩天的「現在進行到哪」：12/5、12/6（台灣時間）自動把時間表上目前這一項框起來標「進行中」，下一項標「下一個」，
+   每分鐘更新一次。電腦版兩天行程表（#dsched）和手機版時間軸（#timeline）都會標。
+   測試用：網址加 ?now=2026-12-05T12:45 可以模擬那個時間。 */
+(function liveSchedule() {
+  const q = location.search.match(/[?&]now=([\d\-T:]+)/);
+  const nowTW = () => {
+    if (q) { const [d, t = "00:00"] = q[1].split("T"); return { d, m: +t.slice(0, 2) * 60 + +t.slice(3, 5) }; }
+    const s = new Date(Date.now() + 8 * 3600e3).toISOString();   // 台灣時間
+    return { d: s.slice(0, 10), m: +s.slice(11, 13) * 60 + +s.slice(14, 16) };
+  };
+  const toMin = txt => {
+    const t = (txt || "").trim();
+    const m = t.match(/^(\d{1,2}):(\d{2})/);
+    if (m) return +m[1] * 60 + +m[2];
+    if (/^晚上/.test(t)) return 20 * 60 + 30;   // 「晚上 回飯店」當作 20:30
+    return null;                                 // 待公告／時間未定的項目不標
+  };
+  const mark = (list, nowM) => {   // list = [{ li, holder, m }]，依頁面順序
+    const items = list.filter(x => x.m !== null);
+    if (!items.length) return;
+    let cur = -1;
+    items.forEach((x, i) => { if (x.m <= nowM) cur = i; });
+    const curM = cur >= 0 ? items[cur].m : null;
+    const nextM = items.find(x => x.m > nowM)?.m ?? null;
+    items.forEach(x => {
+      const tag = curM !== null && x.m === curM ? ["now", "進行中"] : nextM !== null && x.m === nextM ? ["next", "下一個"] : null;
+      if (!tag) return;
+      x.li.classList.add("live-" + tag[0]);
+      x.holder.insertAdjacentHTML("afterbegin", `<em class="live-tag ${tag[0]}">${tag[1]}</em>`);
+    });
+  };
+  const update = () => {
+    document.querySelectorAll(".live-now, .live-next").forEach(el => el.classList.remove("live-now", "live-next"));
+    document.querySelectorAll(".live-tag").forEach(el => el.remove());
+    const { d, m } = nowTW();
+    const day = d === "2026-12-05" ? "5" : d === "2026-12-06" ? "6" : null;
+    if (!day) return;
+    // 電腦版兩天行程表：第 1 欄 12/5、第 2 欄 12/6
+    const ds = document.querySelectorAll("#dsched .ds-day")[day === "5" ? 0 : 1];
+    if (ds) mark([...ds.querySelectorAll("li")].map(li => ({ li, holder: li.querySelector("div"), m: toMin(li.querySelector("span")?.textContent) })), m);
+    // 手機版時間軸：依卡片日期挑當天的項目
+    const lis = [...document.querySelectorAll("#timeline .step")]
+      .filter(s => (/12\/6/.test(s.querySelector(".date")?.textContent || "") ? "6" : "5") === day)
+      .flatMap(s => [...s.querySelectorAll(".items li")]);
+    mark(lis.map(li => ({ li, holder: li.querySelector(".d"), m: toMin(li.querySelector(".t")?.textContent) })), m);
+  };
+  update();
+  setInterval(update, 60 * 1000);
 })();
 /* GA 單元曝光：某一段在畫面上（佔畫面一半以上，或整段的一半以上）連續 3 秒，記一次 section_view（每段每次開頁只記一次）。
    手機版收合的段落要點開才算。電腦、手機同一套算法；裝置別由 GA 自動區分。不送任何個資。 */
