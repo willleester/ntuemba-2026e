@@ -311,6 +311,11 @@ h3.sub{font-size:19px;font-weight:900;margin:40px 0 14px}
 .plan .awards li:first-child{border-top:0}
 .plan .awards li b{flex:0 0 auto;min-width:96px;font-family:var(--f-num);color:var(--flame-ink)}
 .plan .awards small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+.plan .awards.drive{background:#EEF4FF;border-color:#9DB8EE}
+.plan .awards.drive h5{color:#123E8C}
+.plan .awards.drive h6{margin:8px 0 2px;font-size:14px;color:#123E8C}
+.plan .awards.drive li{display:block;border-top-color:#C9D8F5}
+.plan .awards.drive li::before{content:"• ";color:#123E8C}
 @media (max-width:900px){.plan-sum{grid-template-columns:repeat(3,minmax(0,1fr))}.plan dl{grid-template-columns:1fr}}
 .gift .who{font-size:18px;margin-bottom:8px}
 .gift .head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -1733,6 +1738,24 @@ if (DATA.plan) {
     return `<div class="awards"><h5>🏆 預計領獎時間（12/6 舞台頒獎）</h5><ul>${L.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>` +
       `<small>得獎才上台。${AWARD[p.n] ? "永續樂齡 300 獎不上台，跑完直接到「大會服務區」領。" : ""}時間依 12/2 領隊會議資料，以現場廣播為準。</small></div>`;
   };
+  // 自行前往（多半開車）的人：把大會公告的開車、停車資訊直接放在「我的安排」
+  // 12/6 不搭遊覽車 → 比賽日段；12/5 不搭遊覽車或在東華會合（搭火車的除外）→ 12/5 段
+  const onBus = v => /號車/.test(v) && !/東華上車/.test(v);
+  const driveBox = p => {
+    if (/不同行/.test(p.team + p.go)) return "";
+    const d6 = !onBus(p.bus6), d5 = !onBus(p.bus5) && !/火車/.test(p.go);
+    if (!d5 && !d6) return "";
+    let h = "";
+    if (d6) h += `<h6>12/6（日）比賽日・開車到東華大學</h6><ul>
+      <li><b>路線：</b>台11線 → 大學路二段 → 由<b>正門</b>進校（另一個校門路窄易塞，別走）；花蓮市區過去約 30 分鐘</li>
+      <li><b>05:00–12:00 校內賽道全線交管</b>，請提早到；05:30 選手集結報到，到台大帳篷集合（操場內休息區，臺北大學旁）</li>
+      <li><b>停車區：</b>操場後方（約 100 格，VIP、跑者）、後門右邊（單向停車）、網球場與棒球場之間道路（約 50 格）；體育館前限東華參賽者，機車練習場限工作人員</li>
+      <li><b>12/6 停車免費：</b>入校車牌自動辨識，<b>離校前先到停車繳費機掃大會的 QR Code 折扣碼</b>（當天向大會索取，不用事先登記車牌）</li></ul>`;
+    if (d5) h += `<h6>12/5（六）開車注意</h6><ul>
+      <li><b>16:30 東華試跑停車要付費：</b>第一小時免費，之後每 30 分鐘 10 元，每日上限 100 元</li>${p.night === "參加" ? `
+      <li><b>18:00 選手之夜（東大門夜市旁・日出大道）：</b>日出大道靠南濱路段施工封閉，改走中山路、福町路或中華路接重慶路；現場有開放式停車場，夜市人多請提早到</li>` : ""}</ul>`;
+    return `<div class="awards drive"><h5>🚗 自行前往・開車與停車資訊（大會公告）</h5>${h}<small>完整說明見「交通住宿」的地點卡片；以大會與現場交管為準。</small></div>`;
+  };
   // 慶功宴報名狀況：讀報名表「公開統計」分頁（只有姓名、出席與否，沒有個資）
   const PARTY = { csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5ljJW27fpJ5DcTzxVcs21ou_fNJjN7BKqQwTLNBNehtHn3KsXVKrNluM2FzrVm1WJh8S4rSe1GLl9/pub?gid=1905851737&single=true&output=csv", url: "party.html", due: "11/30（一）" };
   let rsvp = null, rsvpErr = false;
@@ -1773,7 +1796,7 @@ if (DATA.plan) {
           : f === "back" && /419/.test(p[f]) ? "13:53 花蓮開 → 16:20 到臺北" : "";
         return `<div><dt>${k}</dt><dd${NO.test(p[f]) ? ' class="no"' : ""}>${p[f]}${tt ? `<small class="tt">${tt}</small>` : ""}</dd></div>`;
       }).join("")
-    }${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${awardsBox(p)}${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
+    }${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${driveBox(p)}${awardsBox(p)}${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
     try { localStorage.setItem("planWho", p.n); } catch (e) {}
   };
   try { const i = P.people.findIndex(p => p.n === localStorage.getItem("planWho")); if (i >= 0) { sel.value = i; sel.onchange(); } } catch (e) {}
