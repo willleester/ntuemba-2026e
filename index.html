@@ -303,6 +303,14 @@ h3.sub{font-size:19px;font-weight:900;margin:40px 0 14px}
 .plan dd.ok{color:#1B7A3E}
 .plan dd.muted{color:var(--muted);font-weight:400}
 .plan .tip{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--blue);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px;line-height:1.6}
+/* 我的安排：預計領獎時間（12/2 大會舞台頒獎表） */
+.plan .awards{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#FFF8E1;border:1px solid #E8C25A;font-size:15px;line-height:1.6}
+.plan .awards h5{margin:0 0 6px;font-size:15px;color:#6B4700}
+.plan .awards ul{margin:0;padding:0;list-style:none}
+.plan .awards li{display:flex;gap:12px;padding:4px 0;border-top:1px dashed #EAD9A0}
+.plan .awards li:first-child{border-top:0}
+.plan .awards li b{flex:0 0 auto;min-width:96px;font-family:var(--f-num);color:var(--flame-ink)}
+.plan .awards small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
 @media (max-width:900px){.plan-sum{grid-template-columns:repeat(3,minmax(0,1fr))}.plan dl{grid-template-columns:1fr}}
 .gift .who{font-size:18px;margin-bottom:8px}
 .gift .head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -1703,6 +1711,28 @@ if (DATA.plan) {
     if (!/300/.test(t.tag || "")) return;
     t.legs.forEach(n => { AWARD[strip(n)] = `樂齡${t.t || "第" + (i + 1) + "隊"}`; });
   }));
+  // 預計領獎時間：12/2 領隊會議「舞台頒獎」表（大會原表 A 組男子寫 10:50–11:55，應為 10:55）。
+  // 個人獎分男女，女生名單依雲端總表「性別」欄（網站棒次圓圈本來就標女生）；得獎才上台
+  const WOMEN = new Set(["許雅文","沈君芳","洪芝晨","連倩立","王凌卿","盧靜足","毛小薇","吳素美","錢敬絨","廖苡嘉","高紫萱"]);
+  const STAGE = { "全馬": { c: "A", f: "10:45–10:50", m: "10:50–10:55", t: "11:10–11:15", n: 6 },
+    "半馬": { c: "B", f: "09:45–09:50", m: "09:50–09:55", t: "11:05–11:10", n: 6 },
+    "樂齡": { c: "C", f: "09:55–10:00", m: "10:00–10:05", t: "11:00–11:05", n: 5 },
+    "新生": { c: "D", f: "10:05–10:10", m: "10:10–10:15", t: "10:55–11:00", n: 5 } };
+  const awardsBox = p => {
+    if (/不同行|候補/.test(p.team)) return "";
+    const S = STAGE[p.g], L = [];
+    if (S) {
+      const w = WOMEN.has(p.n);
+      L.push([w ? S.f : S.m, `${S.c} 組個人・${w ? "女子" : "男子"}前 10 名`]);
+      L.push([S.t, `${S.c} 組團體前 ${S.n} 隊（全隊上台）`]);
+    } else if (p.g === "共融組") L.push(["10:35–10:40", "F 組個人・共伴同行精神獎"]);
+    else return "";
+    if (HON.has(p.n)) L.push(["10:30–10:35", "榮耀十年獎"]);
+    L.push(["11:15–11:20", "全國EMBA校際總錦標"], ["11:20", "全體大合照"]);
+    L.sort((a, b) => a[0].localeCompare(b[0]));
+    return `<div class="awards"><h5>🏆 預計領獎時間（12/6 舞台頒獎）</h5><ul>${L.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>` +
+      `<small>得獎才上台。${AWARD[p.n] ? "永續樂齡 300 獎不上台，跑完直接到「大會服務區」領。" : ""}時間依 12/2 領隊會議資料，以現場廣播為準。</small></div>`;
+  };
   // 慶功宴報名狀況：讀報名表「公開統計」分頁（只有姓名、出席與否，沒有個資）
   const PARTY = { csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5ljJW27fpJ5DcTzxVcs21ou_fNJjN7BKqQwTLNBNehtHn3KsXVKrNluM2FzrVm1WJh8S4rSe1GLl9/pub?gid=1905851737&single=true&output=csv", url: "party.html", due: "11/30（一）" };
   let rsvp = null, rsvpErr = false;
@@ -1743,7 +1773,7 @@ if (DATA.plan) {
           : f === "back" && /419/.test(p[f]) ? "13:53 花蓮開 → 16:20 到臺北" : "";
         return `<div><dt>${k}</dt><dd${NO.test(p[f]) ? ' class="no"' : ""}>${p[f]}${tt ? `<small class="tt">${tt}</small>` : ""}</dd></div>`;
       }).join("")
-    }${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
+    }${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${awardsBox(p)}${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
     try { localStorage.setItem("planWho", p.n); } catch (e) {}
   };
   try { const i = P.people.findIndex(p => p.n === localStorage.getItem("planWho")); if (i >= 0) { sel.value = i; sel.onchange(); } } catch (e) {}
