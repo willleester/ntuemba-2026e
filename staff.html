@@ -288,6 +288,14 @@ footer{color:var(--muted);font-size:13px;padding:22px 0 40px}
 </header>
 
 <main class="wrap">
+  <!-- 12/6 得獎名單：GitHub Actions 抓大會成績時自動整理（scripts/fetch_score.py → data/score.json 的 award），格式照 2023 強哥文章 -->
+  <section id="award" hidden style="border:2px solid var(--flame);border-radius:12px;padding:16px 18px;margin-top:20px">
+    <div class="sh"><span class="k">🏆</span><h2>12/6 得獎名單（自動整理）</h2></div>
+    <p style="color:var(--muted);font-size:14px;margin:4px 0 10px">依大會成績 <b id="awardTime"></b> 自動整理，格式照 2023 強哥的文章。只列進入得獎名次的：團體 A、B 組前 6 隊、C、D 組前 5 隊；個人各組男女前 10 名（男女名次由成績自行排出，<b>以大會頒獎為準</b>）。花名只帶網站上有的，英文名請自己補。</p>
+    <pre id="awardText" style="white-space:pre-wrap;background:var(--surface);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.7;margin:0"></pre>
+    <button class="go" id="awardCopy" type="button" style="border:0;cursor:pointer;font:inherit;font-weight:700">複製名單</button>
+  </section>
+
   <section id="board" class="board">
     <div class="bh"><h2>四方同步看板</h2><span>Grace・雅文・芊芊・Will｜最後更新 <b id="boardDate"></b></span></div>
     <div class="flow"><span>LINE 上的資訊</span> → <b>Will 整理進看板</b> → <span>各自照下面流程處理</span>
@@ -677,6 +685,27 @@ footer{color:var(--muted);font-size:13px;padding:22px 0 40px}
 </main>
 
 <script>
+/* 12/6 得獎名單：有 data/score.json 的 award 才顯示 */
+(function award() {
+  fetch("data/score.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.award) return;
+    // award 用 **粗體** 標記：畫面顯示成粗體；複製時帶粗體格式（貼到文件、網頁編輯器會保留），純文字（LINE）則拿掉 **
+    const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const html = esc(d.award).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    const plain = d.award.replace(/\*\*/g, "");
+    document.getElementById("awardText").innerHTML = html;
+    document.getElementById("awardTime").textContent = d.updated || "";
+    document.getElementById("award").hidden = false;
+    const b = document.getElementById("awardCopy");
+    const done = () => { b.textContent = "已複製 ✓"; setTimeout(() => b.textContent = "複製名單", 2000); };
+    b.onclick = () => {
+      const rich = window.ClipboardItem ? navigator.clipboard.write([new ClipboardItem({
+        "text/html": new Blob([html.replace(/\n/g, "<br>")], { type: "text/html" }),
+        "text/plain": new Blob([plain], { type: "text/plain" }) })]) : Promise.reject();
+      rich.catch(() => navigator.clipboard.writeText(plain)).then(done);
+    };
+  }).catch(() => {});
+})();
 /* 四方同步看板：Will 把 LINE 上的資訊整理成卡片。s＝狀態（待確認／處理中／已回覆／已完成／備案），
    不寫病情、金額、證件等個資。 */
 const BOARD = {

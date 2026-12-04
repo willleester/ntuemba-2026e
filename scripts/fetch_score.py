@@ -19,11 +19,87 @@ SCHOOL = ["台大", "臺大", "台灣大學", "臺灣大學"]
 FIELDS = ("name", "number", "gender", "category", "group", "gunTime", "totalSort", "modifidy")
 
 
+HTML = open("index.html", encoding="utf-8").read()
+
+
 def our_people():
     """隊員姓名：從 index.html 的「我的安排」資料讀 "n"。"""
-    html = open("index.html", encoding="utf-8").read()
-    m = re.search(r"/\*PLAN_START\*/(.*?)/\*PLAN_END\*/", html, re.S)
-    return set(re.findall(r'"n":\s*"([^"]+)"', m.group(1) if m else html))
+    m = re.search(r"/\*PLAN_START\*/(.*?)/\*PLAN_END\*/", HTML, re.S)
+    return set(re.findall(r'"n":\s*"([^"]+)"', m.group(1) if m else HTML))
+
+
+def roster():
+    """從 index.html 讀：姓名→(隊名, 棒次)、花名、女生名單。隊伍與棒次以「團隊名單」（DATA.groups 的 legs）為準，
+    隊名取該隊第 1 棒在「我的安排」的隊名（和網站同一套規則）。"""
+    team_of = {n: re.split(r"\s*第|・", t)[0] for n, t in re.findall(r'"n":\s*"([^"]+)",\s*"team":\s*"([^"]*)"', HTML)}
+    who = {}
+    for inner in re.findall(r"legs:\s*\[(.*?)\]", HTML):
+        legs = [s.strip() for s in re.findall(r'["`]([^"`$<]+)', inner) if s.strip()]
+        tn = team_of.get(legs[0], "") if legs else ""
+        for k, n in enumerate(legs, 1):
+            if tn:
+                who[n] = (tn, k)
+    g = re.search(r"const GOBI = \{(.*?)\};", HTML, re.S)
+    nick = {n: v.split("・")[-1] for n, v in re.findall(r'"([^"]+)":"([^"]+)"', g.group(1))} if g else {}
+    w = re.search(r"const WOMEN = new Set\(\[(.*?)\]\)", HTML, re.S)
+    women = set(re.findall(r'"([^"]+)"', w.group(1))) if w else set()
+    return who, nick, women
+
+
+# 頒獎（12/2 領隊會議）：團體 A、B 組前 6 隊，C、D 組前 5 隊；個人 A–D 組男女前 10 名。組名照 2023 強哥文章的寫法。
+AWARD_GROUPS = {"A": ("全馬", 6), "B": ("半馬", 6), "C": ("樂齡", 5), "D": ("初生之犢", 5)}
+CN_NUM = "零一二三四五六七八九十"
+
+
+def secs(t):
+    m = re.fullmatch(r"(\d+):(\d{2}):(\d{2})(?:\.\d+)?", str(t or "").strip())
+    return int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) if m else None
+
+
+def gender_ranks(rows, women):
+    """個人（一人一筆）在各組內，依成績分男女排名。只用來產生得獎名單；大會正式名次以大會公布為準。"""
+    rank, groups = {}, {}
+    for r in rows:
+        ns = names(r)
+        if len(ns) != 1 or secs(r.get("gunTime")) is None:
+            continue
+        sex = r.get("gender") or ("女" if ns[0] in women else "男")
+        groups.setdefault((r.get("category"), sex), []).append(r)
+    for (_, sex), lst in groups.items():
+        lst.sort(key=lambda r: secs(r.get("gunTime")))
+        for i, r in enumerate(lst, 1):
+            rank[id(r)] = (sex, i)
+    return rank
+
+
+def award_text(keep, who, nick, women):
+    teams, men, wom = [], [], []
+    for r in keep:
+        k = str(r.get("category") or "").strip()[:1]
+        if k not in AWARD_GROUPS:
+            continue
+        gname, top = AWARD_GROUPS[k]
+        ns = names(r)
+        if len(ns) > 1:
+            votes = {}
+            for n in ns:
+                if n in who:
+                    votes[who[n][0]] = votes.get(who[n][0], 0) + 1
+            pos = int(r["totalSort"]) if str(r.get("totalSort") or "").isdigit() else 0
+            if votes and 0 < pos <= top:
+                teams.append((k, pos, f"✧ **{gname}組 {max(votes, key=votes.get)} 第{CN_NUM[pos]}**"))
+        elif r.get("gRank") and r["gRank"] <= 10:
+            n, sex = ns[0], r.get("gSex")
+            who_s = f"{n} {nick[n]}" if n in nick else n
+            line = (k, r["gRank"], f"✧ {gname}{'女' if sex == '女' else '男'}子最速獎 **{who_s}**{'學姐' if sex == '女' else '學長'} 第{CN_NUM[r['gRank']]}")
+            (wom if sex == "女" else men).append(line)
+    if not (teams or men or wom):
+        return ""
+    out = ["✶**團體獎項**✶"] + [t for *_, t in sorted(teams)] + ["", "✶**個人獎項**✶"] + [t for *_, t in sorted(men)]
+    if men and wom:
+        out.append("")
+    out += [t for *_, t in sorted(wom)]
+    return "\n".join(out)
 
 
 def get(cat, page):
@@ -73,8 +149,16 @@ def main():
         c = count.setdefault(r.get("category") or "", {"teams": 0, "people": 0})
         c["teams" if len(names(r)) > 1 else "people"] += 1
 
-    keep = [{k: r.get(k) for k in FIELDS} for r in rows if ours(r)]
-    out = {"total": len(rows), "count": count, "records": keep}
+    who, nick, women = roster()
+    gr = gender_ranks(rows, women)
+    keep = []
+    for r in rows:
+        if ours(r):
+            x = {k: r.get(k) for k in FIELDS}
+            if id(r) in gr:
+                x["gSex"], x["gRank"] = gr[id(r)]
+            keep.append(x)
+    out = {"total": len(rows), "count": count, "records": keep, "award": award_text(keep, who, nick, women)}
     try:
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:

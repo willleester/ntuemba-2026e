@@ -2286,7 +2286,7 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
           legs.map(([k, l]) => {
             const x = l.rec || {};
             return `<tr><td>${+k ? `第 ${k} 棒` : ""}</td><td>${esc(l.n)}</td><td class="t">${esc(x.gunTime) || "—"}</td>
-              <td>${num(x.totalSort) ? `第 <b class="r">${esc(x.totalSort)}</b> 名` : "—"}${x.modifidy ? `<small>${esc(x.modifidy)}</small>` : ""}</td></tr>`;
+              <td>${x.gRank ? `${esc(x.gSex)}子第 <b class="r">${esc(x.gRank)}</b> 名` : num(x.totalSort) ? `第 <b class="r">${esc(x.totalSort)}</b> 名` : "—"}${x.modifidy ? `<small>${esc(x.modifidy)}</small>` : ""}</td></tr>`;
           }).join("")}</tbody></table>`
           : `<p class="live-note">大會還沒公布這隊的分段（個人）成績。</p>`;
         return `<tr class="team${isOpen ? " open" : ""}" data-team="${esc(t.name)}" tabindex="0" role="button" aria-expanded="${isOpen}">
@@ -2318,7 +2318,7 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
     const me = leg?.rec, tr = t?.rec;
     const cnt = D.count?.[t?.cat] || {};
     const lines = [];
-    if (me) lines.push(`${w ? `第 ${w.leg} 棒　` : ""}<b>${esc(me.gunTime) || "—"}</b>${num(me.totalSort) ? `（個人第 ${esc(me.totalSort)} 名）` : ""}${me.modifidy ? `　${esc(me.modifidy)}` : ""}`);
+    if (me) lines.push(`${w ? `第 ${w.leg} 棒　` : ""}<b>${esc(me.gunTime) || "—"}</b>${me.gRank ? `（${esc(me.gSex)}子第 ${esc(me.gRank)} 名）` : num(me.totalSort) ? `（個人第 ${esc(me.totalSort)} 名）` : ""}${me.modifidy ? `　${esc(me.modifidy)}` : ""}`);
     if (tr) lines.push(`${esc(t.name)} 總成績 <b>${esc(tr.gunTime) || "—"}</b>${num(tr.totalSort) ? `，${esc(catLabel(t.cat))} 第 ${esc(tr.totalSort)} 名${cnt.teams ? `（共 ${cnt.teams} 隊）` : ""}` : ""}`);
     if (!lines.length) return w ? `<div class="myscore"><h5>🏁 我的成績</h5><p>大會還沒公布，公布後會自動出現在這裡。</p></div>` : "";
     return `<div class="myscore"><h5>🏁 我的成績</h5>${lines.map(l => `<p>${l}</p>`).join("")}<small>最後更新 ${esc(D.updated || "")}，以大會公布為準。</small></div>`;
