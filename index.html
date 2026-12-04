@@ -148,6 +148,33 @@ h3.sub{font-size:19px;font-weight:900;margin:40px 0 14px}
 .tbl td.n{font-family:var(--f-num);font-size:18px;color:var(--blue);text-align:right;width:70px}
 .tbl small{display:block;color:var(--muted);font-size:13px}
 .tbl .tag{white-space:nowrap}
+.live{margin-top:28px;margin-bottom:8px;padding:18px 20px;border:2px solid var(--flame);border-radius:12px}
+.live-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.live h2{margin:0;font-size:22px;display:flex;align-items:center;gap:10px}
+.live h2 small{font-size:13px;color:var(--muted);font-weight:600}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--flame);animation:livePulse 1.4s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+.live-note{color:var(--muted);font-size:14px;margin:8px 0 12px}
+.live h3{font-size:16px;margin:16px 0 8px}
+.live .tbl td.r{font-family:var(--f-num);font-weight:700;color:var(--flame-ink);white-space:nowrap}
+.live tr.team{cursor:pointer}
+.live tr.team:hover td,.live tr.team.open td{background:var(--surface)}
+.live tr.team:focus-visible{outline:2px solid var(--flame);outline-offset:-2px}
+.live .caret{color:var(--flame-ink);font-size:13px}
+.live tr.legs-row>td{padding:0 0 0 18px;background:var(--surface)}
+.live .tbl.legs{font-size:14px}
+.live .tbl.legs th{background:transparent}
+.live .tbl.legs td{padding:8px 10px}
+.live .tbl.legs td.t{font-size:15px}
+.live .tbl.legs .r{color:var(--flame-ink)}
+.live tr.legs-row .live-note{margin:10px 12px}
+.myscore{border-left:4px solid var(--flame);background:var(--surface);border-radius:8px;padding:10px 14px;margin:12px 0}
+.myscore h5{margin:0 0 6px;font-size:15px}
+.myscore p{margin:2px 0}
+.myscore b{font-family:var(--f-num);color:var(--blue);font-size:17px}
+.myscore small{color:var(--muted);font-size:12px}
+@media (max-width:760px){.live{padding:14px}.live .tbl td,.live .tbl th{padding:10px 8px}.live tr.legs-row>td{padding-left:6px}}
 .award{display:inline-block;font-size:.72em;font-weight:900;line-height:1.6;padding:0 .7em;border-radius:999px;background:linear-gradient(90deg,#F5C451,#FFE7A0);color:#3A2600;vertical-align:.1em;white-space:nowrap}
 .award-card{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:20px 22px;border-left:6px solid #F5C451}
 .award-card .num{font-family:var(--f-num);font-size:54px;line-height:1;color:#FFE7A0}
@@ -775,6 +802,17 @@ body::before{background:var(--flame)}
 </nav>
 
 <div class="facts"><div class="wrap" id="facts"></div></div>
+
+<!-- 比賽日即時成績：GitHub Actions 每 5 分鐘把大會成績寫到 data/score.json；12/6 08:00 起（或網址加 ?live）才顯示。
+     放在 main 外面，不影響手機版章節編號。 -->
+<div class="wrap live" id="live" hidden>
+  <div class="live-head">
+    <h2><span class="live-dot"></span>即時成績 <small>12/6 大會公布</small></h2>
+    <a class="btn" href="https://score.focusline.com.tw/focusline/61206LO" target="_blank" rel="noopener">大會成績查詢 ↗</a>
+  </div>
+  <p class="live-note" id="liveNote">12/6 08:00–11:00 自動更新，約 5–15 分鐘一次；最新、最正式的成績以大會網站為準。</p>
+  <div id="liveBody"></div>
+</div>
 
 <main>
   <section class="block wrap" id="mine">
@@ -1789,7 +1827,7 @@ if (DATA.plan) {
     const alert = (st === "" || st === "還不確定")
       ? `<div class="alert"><span>⚠ ${st === "" ? "你還沒報名慶功宴！" : "慶功宴還沒確定要不要來？"}請在 <b>${PARTY.due}前</b>回覆，方便先跟餐廳確認桌次。</span><a class="btn" href="${PARTY.url}">馬上報名 →</a></div>` : "";
     const byTrain = /團體搭乘/.test(p.go + p.back);
-    card.innerHTML = `<div class="who">${p.n}${GOBI[p.n] ? `<em class="gobi">${GOBI[p.n]}</em>` : ""}<span>${p.team}</span></div>${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}${alert}<dl>${
+    card.innerHTML = `<div class="who">${p.n}${GOBI[p.n] ? `<em class="gobi">${GOBI[p.n]}</em>` : ""}<span>${p.team}</span></div>${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}${window.myScoreHTML ? window.myScoreHTML(p.n) : ""}${alert}<dl>${
       rows.map(([k, f]) => {
         // 搭團體台鐵的人，多顯示車次時間（大家最常問）
         const tt = f === "go" && /408/.test(p[f]) ? "07:20 臺北開 → 09:35 到花蓮"
@@ -2187,6 +2225,119 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
   };
   update();
   setInterval(update, 60 * 1000);
+})();
+/* 比賽日即時成績：讀 data/score.json（GitHub Actions 從大會 focusline 抓來、只留台大），每分鐘重讀一次 */
+(function liveScore() {
+  const box = document.getElementById("live");
+  if (!box) return;
+  // 12/6 臺灣時間 08:00 才出現；網頁在 08:00 前就開著的話，時間到自動出現（不用重新整理）
+  const START = Date.parse("2026-12-06T08:00:00+08:00");
+  const force = /[?&]live\b/.test(location.search);
+  const wait = START - Date.now();
+  if (wait > 0 && !force) { if (wait < 2 ** 31 - 1) setTimeout(liveScore, wait + 1000); return; }
+  box.hidden = false;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // 大會的接力隊一筆 = 全隊隊員姓名用「、」串起來（沒有隊名）；個人一筆 = 單一姓名。用我們的名單對回隊名和棒次。
+  const split = s => String(s || "").split(/[、,，/\s]+/).filter(Boolean);
+  const CAT = { A: "全馬", B: "半馬", C: "樂齡", D: "新生代", E: "歡樂友誼", F: "共融", G: "傳承預備" };
+  const G2C = { "全馬": "A", "半馬": "B", "樂齡": "C", "新生": "D", "共融": "F" };
+  const catLabel = c => { const k = String(c || "").trim().charAt(0); return CAT[k] ? `${k} 組・${CAT[k]}` : (c || "其他"); };
+  const who = {};   // 姓名 → { team, leg, g }
+  (DATA.plan?.people || []).forEach(p => {
+    const m = String(p.team || "").match(/^(.*?隊)\s*第\s*(\d+)\s*棒/);
+    if (m) who[p.n] = { team: m[1], leg: +m[2], g: p.g };
+  });
+  const num = v => { const n = parseInt(v, 10); return isNaN(n) || n <= 0 ? null : n; };
+  const open = new Set();
+  let D = null, last = "";
+  const build = d => {
+    const T = {};
+    const team = (name, cat) => (T[name] ||= { name, cat, rec: null, legs: {} });
+    Object.entries(who).forEach(([n, w]) => { team(w.team, G2C[w.g] ? G2C[w.g] + "組" : "").legs[w.leg] = { n, rec: null }; });
+    d.records.forEach(r => {
+      const ns = split(r.name);
+      if (ns.length > 1) {
+        const votes = {};
+        ns.forEach(n => { if (who[n]) votes[who[n].team] = (votes[who[n].team] || 0) + 1; });
+        const best = Object.keys(votes).sort((a, b) => votes[b] - votes[a])[0] || `台大（${ns.join("、")}）`;
+        const t = team(best, r.category); t.rec = r; t.cat = r.category || t.cat; t.members = ns;
+      } else if (ns.length === 1) {
+        const w = who[ns[0]];
+        const t = team(w ? w.team : ns[0], r.category);
+        t.cat = t.cat || r.category;
+        t.legs[w ? w.leg : 0] = { n: ns[0], rec: r };
+      }
+    });
+    return Object.values(T).filter(t => t.rec || Object.values(t.legs).some(l => l.rec));
+  };
+  const render = () => {
+    if (!D) return;
+    const teams = build(D), cats = {};
+    teams.forEach(t => (cats[t.cat || "其他"] ||= []).push(t));
+    document.getElementById("liveNote").textContent =
+      `最後更新 ${D.updated || ""}（12/6 08:00–11:00 約 5–15 分鐘更新一次）；點隊伍看每一棒的個人成績。最新、最正式的成績以大會網站為準。`;
+    document.getElementById("liveBody").innerHTML = Object.keys(cats).sort().map(c => {
+      const cnt = D.count?.[c] || {};
+      const rows = cats[c].sort((a, b) => (num(a.rec?.totalSort) ?? 1e9) - (num(b.rec?.totalSort) ?? 1e9)).map(t => {
+        const r = t.rec || {}, legs = Object.entries(t.legs).sort((a, b) => a[0] - b[0]);
+        const members = legs.map(([, l]) => l.n).join("、") || (t.members || []).join("、");
+        const isOpen = open.has(t.name), anyLeg = legs.some(([, l]) => l.rec);
+        const detail = anyLeg ? `<table class="tbl legs"><thead><tr><th>棒次</th><th>姓名</th><th>個人成績</th><th>個人名次</th></tr></thead><tbody>${
+          legs.map(([k, l]) => {
+            const x = l.rec || {};
+            return `<tr><td>${+k ? `第 ${k} 棒` : ""}</td><td>${esc(l.n)}</td><td class="t">${esc(x.gunTime) || "—"}</td>
+              <td>${num(x.totalSort) ? `第 <b class="r">${esc(x.totalSort)}</b> 名` : "—"}${x.modifidy ? `<small>${esc(x.modifidy)}</small>` : ""}</td></tr>`;
+          }).join("")}</tbody></table>`
+          : `<p class="live-note">大會還沒公布這隊的分段（個人）成績。</p>`;
+        return `<tr class="team${isOpen ? " open" : ""}" data-team="${esc(t.name)}" tabindex="0" role="button" aria-expanded="${isOpen}">
+            <td class="r">${num(r.totalSort) ? esc(r.totalSort) + (cnt.teams ? `<small>共 ${cnt.teams} 隊</small>` : "") : "—"}</td>
+            <td><b>${esc(t.name)}</b> <span class="caret">${isOpen ? "▾" : "▸"}</span><small>${esc(members)}</small></td>
+            <td class="t">${esc(r.gunTime) || "—"}${r.modifidy ? `<small class="tbd">${esc(r.modifidy)}</small>` : ""}</td></tr>
+          <tr class="legs-row"${isOpen ? "" : " hidden"}><td colspan="3">${detail}</td></tr>`;
+      }).join("");
+      return `<h3>${esc(catLabel(c))}</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>名次</th><th>隊伍</th><th>總成績</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }).join("");
+  };
+  document.getElementById("liveBody").addEventListener("click", e => {
+    const tr = e.target.closest("tr.team");
+    if (!tr) return;
+    const n = tr.dataset.team;
+    open.has(n) ? open.delete(n) : open.add(n);
+    render();
+  });
+  document.getElementById("liveBody").addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.team")) { e.preventDefault(); e.target.click(); }
+  });
+  // 「我的安排」選了名字之後的個人成績卡
+  window.myScoreHTML = name => {
+    if (!D) return "";
+    const w = who[name];
+    const teams = build(D);
+    const t = w ? teams.find(x => x.name === w.team) : teams.find(x => Object.values(x.legs).some(l => l.n === name));
+    const leg = t && Object.values(t.legs).find(l => l.n === name);
+    const me = leg?.rec, tr = t?.rec;
+    const cnt = D.count?.[t?.cat] || {};
+    const lines = [];
+    if (me) lines.push(`${w ? `第 ${w.leg} 棒　` : ""}<b>${esc(me.gunTime) || "—"}</b>${num(me.totalSort) ? `（個人第 ${esc(me.totalSort)} 名）` : ""}${me.modifidy ? `　${esc(me.modifidy)}` : ""}`);
+    if (tr) lines.push(`${esc(t.name)} 總成績 <b>${esc(tr.gunTime) || "—"}</b>${num(tr.totalSort) ? `，${esc(catLabel(t.cat))} 第 ${esc(tr.totalSort)} 名${cnt.teams ? `（共 ${cnt.teams} 隊）` : ""}` : ""}`);
+    if (!lines.length) return w ? `<div class="myscore"><h5>🏁 我的成績</h5><p>大會還沒公布，公布後會自動出現在這裡。</p></div>` : "";
+    return `<div class="myscore"><h5>🏁 我的成績</h5>${lines.map(l => `<p>${l}</p>`).join("")}<small>最後更新 ${esc(D.updated || "")}，以大會公布為準。</small></div>`;
+  };
+  const load = () => fetch("data/score.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !Array.isArray(d.records) || !d.records.length) return;
+      const sig = JSON.stringify(d);
+      if (sig === last) return;
+      last = sig;
+      D = d;
+      render();
+      const sel = document.getElementById("planWho");
+      if (sel && sel.value && sel.onchange) sel.onchange();   // 更新「我的安排」的個人成績卡
+    })
+    .catch(() => {});
+  load();
+  setInterval(load, 60 * 1000);
 })();
 /* GA 單元曝光：某一段在畫面上（佔畫面一半以上，或整段的一半以上）連續 3 秒，記一次 section_view（每段每次開頁只記一次）。
    手機版收合的段落要點開才算。電腦、手機同一套算法；裝置別由 GA 自動區分。不送任何個資。 */
