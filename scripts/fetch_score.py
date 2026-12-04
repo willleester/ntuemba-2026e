@@ -132,6 +132,9 @@ def main():
             if key in seen:  # API 忽略 page 時會一直回同一頁
                 break
             seen.add(key)
+            for r in data:
+                if isinstance(r, dict):
+                    r["_cat"] = cat
             rows.extend(data)
             time.sleep(0.3)
     if not ok:  # 完全連不上：保留上一版，不覆寫
@@ -158,7 +161,9 @@ def main():
             if id(r) in gr:
                 x["gSex"], x["gRank"] = gr[id(r)]
             keep.append(x)
-    out = {"total": len(rows), "count": count, "records": keep, "award": award_text(keep, who, nick, women)}
+    # A 組（全馬）全部隊伍：給標兵戰情中心比對台大與政大每一棒（大會公開成績；政大由領隊在戰情中心選隊號）
+    a_all = [[r.get("number"), r.get("name"), r.get("gunTime"), r.get("totalSort")] for r in rows if r.get("_cat") == CATS[0]]
+    out = {"total": len(rows), "count": count, "records": keep, "award": award_text(keep, who, nick, women), "A": a_all}
     try:
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
