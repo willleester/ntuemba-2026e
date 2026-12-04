@@ -317,6 +317,10 @@ h3.sub{font-size:19px;font-weight:900;margin:40px 0 14px}
 .plan dd{margin:0;font-weight:700;text-align:right}
 .plan dd .tt{display:block;margin-top:2px;font-family:var(--f-num);font-size:15px;font-weight:600;color:var(--flame-ink);white-space:nowrap}
 .plan dd.no{color:#C0341B}
+.plan dl div.wide{grid-column:1/-1;flex-direction:column;gap:4px}
+.plan dl div.wide dd{text-align:left;font-weight:600}
+.plan dl div.wide dd b{color:var(--flame-ink)}
+.plan dd .sw{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--muted);line-height:1.6}
 .plan .hint{font-size:13px;color:var(--muted);margin:12px 0 0}
 /* 我的安排：榮譽標記、慶功宴提醒、優惠票提醒 */
 .plan .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
@@ -1786,7 +1790,7 @@ if (DATA.plan) {
   const hm = m => { const r = Math.round(m); return `${String(Math.floor(r / 60)).padStart(2, "0")}:${String(r % 60).padStart(2, "0")}`; };
   const toM = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
   const mmss = s => `${Math.floor(s / 60)} 分 ${String(s % 60).padStart(2, "0")} 秒`;
-  const dur = m => m >= 60 ? `${Math.floor(m / 60)} 小時 ${Math.round(m % 60)} 分` : `${Math.round(m)} 分`;
+  const dur = m => { const r = Math.round(m); return r >= 60 ? `${Math.floor(r / 60)} 小時${r % 60 ? ` ${r % 60} 分` : ""}` : `${r} 分`; };
   const showerRow = p => {
     const m = String(p.team).match(/^(.*?隊)\s*第\s*(\d+)\s*棒/), S = STAGE[p.g];
     if (!m || !S || !START[p.g] || !TEAM_LEGS[m[1]]) return "";
@@ -1801,14 +1805,11 @@ if (DATA.plan) {
     const team = toM(S.t.split("–")[0]), ind = toM((w ? S.f : S.m).split("–")[0]);
     const gap = team - fin, gapInd = ind - fin;
     const mine = (DATA.est || {})[p.n];
-    const how = allAct ? "依大會實際成績" : act[p.n] ? "依大會實際成績（前面棒次部分用預估）"
-      : `預估${mine ? (mine[1] === "2025" ? `：你去年單棒 ${mmss(mine[0])}` : `：用 2025 台大 ${S.c} 組${w ? "女" : "男"}子平均 ${mmss(mine[0])}`) : ""}，${
-        legs.slice(0, k - 1).some(n => act[n]) ? "前面已跑完的棒次用大會實際成績" : "前面棒次也用預估"}`;
-    const main = gap > 0 ? `約 <b>${hm(fin)}</b> 跑完 → ${S.t.split("–")[0]} 團體頒獎前，約 <b>${dur(gap)}</b> 可洗澡` : `約 ${hm(fin)} 跑完，接近團體頒獎時間，先別走遠`;
-    const sub = [`約 ${hm(start / 60)} 接棒（第 ${k} 棒）`,
-      gapInd > 0 ? `如果進${S.c}組個人${w ? "女" : "男"}子前 10 名，${hm(ind)} 要回來領獎（跑完後約 ${dur(gapInd)}）` : "",
-      how].filter(Boolean).join("；");
-    return `<div><dt>12/6 預估可洗澡時間</dt><dd>${main}<small class="tt">${sub}</small></dd></div>`;
+    const how = allAct ? "依實際成績" : act[p.n] ? "部分依實際成績"
+      : mine ? (mine[1] === "2025" ? `依你去年 ${mmss(mine[0])}` : `依台大去年同組平均 ${mmss(mine[0])}`) : "預估";
+    const main = gap > 0 ? `<b>${hm(fin)}</b> 跑完～${S.t.split("–")[0]} 團體頒獎，約 <b>${dur(gap)}</b>` : `${hm(fin)} 跑完，接近頒獎，先別走遠`;
+    const sub = [`${hm(start / 60)} 接棒`, gapInd > 0 ? `個人獎 ${hm(ind)}` : "", how].filter(Boolean).join("・");
+    return `<div class="wide"><dt>賽後預估洗澡時間</dt><dd>${main}<small class="sw">${sub}</small></dd></div>`;
   };
   // 自行前往（多半開車）的人：把大會公告的開車、停車資訊直接放在「我的安排」
   // 12/6 不搭遊覽車 → 比賽日段；12/5 不搭遊覽車或在東華會合（搭火車的除外）→ 12/5 段
