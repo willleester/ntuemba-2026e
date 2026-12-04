@@ -1722,6 +1722,7 @@ if (DATA.plan) {
     groups.map(g => `<optgroup label="${g}">${P.people.map((p, i) => [p, i]).filter(([p]) => p.g === g)
       .sort((a, b) => rank(a[0].n) - rank(b[0].n)).map(([p, i]) => `<option value="${i}">${p.n}</option>`).join("")}</optgroup>`).join("")
   }</select><div id="planCard"></div><p class="hint">資料更新：${P.updated}。有異動請找雅文或芊芊。</p>`;
+  let ROOMS = {};   // 飯店房號，見最下面 loadRooms（只在 12/5–12/6 中午讀）
   const rows = [["臺鐵 12/5 去程", "go"], ["臺鐵 12/6 回程", "back"], ["遊覽車 12/5", "bus5"], ["遊覽車 12/6", "bus6"],
     ["12/5 午餐", "lunch"], ["12/5 選手之夜", "night"], ["12/6 早餐（飯店早餐改餐盒）", "bf"], ["12/6 午餐（便當）", "box"], ["12/5 住宿", "stay"]];
   // 12/6 早餐：雲端總表 K 欄（11/20 整理）。總表沒列的人預設「需要」；不在 plan_build 產生的資料裡，改這裡就好
@@ -1831,13 +1832,25 @@ if (DATA.plan) {
       rows.map(([k, f]) => {
         // 搭團體台鐵的人，多顯示車次時間（大家最常問）
         const tt = f === "go" && /408/.test(p[f]) ? "07:20 臺北開 → 09:35 到花蓮"
-          : f === "back" && /419/.test(p[f]) ? "13:53 花蓮開 → 16:20 到臺北" : "";
+          : f === "back" && /419/.test(p[f]) ? "13:53 花蓮開 → 16:20 到臺北"
+          : f === "stay" && ROOMS[p.n] ? `理想大地 ${ROOMS[p.n]} 號房（12/6 中午後不再顯示）` : "";
         return `<div><dt>${k}</dt><dd${NO.test(p[f]) ? ' class="no"' : ""}>${p[f]}${tt ? `<small class="tt">${tt}</small>` : ""}</dd></div>`;
       }).join("")
     }${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${driveBox(p)}${awardsBox(p)}${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
     try { localStorage.setItem("planWho", p.n); } catch (e) {}
   };
   try { const i = P.people.findIndex(p => p.n === localStorage.getItem("planWho")); if (i >= 0) { sel.value = i; sel.onchange(); } } catch (e) {}
+  // 飯店房號：只在 12/5 00:00–12/6 12:00（臺灣時間）讀 data/rooms.json，只顯示在選了名字的「12/5 住宿」那一格；
+  // 12/6 12:00 GitHub Actions（rooms-off.yml）會把檔案刪掉
+  const R0 = Date.parse("2026-12-05T00:00:00+08:00"), R1 = Date.parse("2026-12-06T12:00:00+08:00");
+  const roomsOn = () => { const t = Date.now(); return t >= R0 && t < R1; };
+  const loadRooms = () => {
+    if (!roomsOn()) { if (Object.keys(ROOMS).length) { ROOMS = {}; sel.onchange(); } return; }
+    fetch("data/rooms.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.rooms && roomsOn()) { ROOMS = d.rooms; sel.onchange(); } }).catch(() => {});
+  };
+  loadRooms();
+  setInterval(loadRooms, 10 * 60 * 1000);
 }
 document.getElementById("routeBox").innerHTML = (DATA.route.video
   ? `<figure class="route-video"><div class="yt">${location.protocol === "file:"

@@ -1,0 +1,25 @@
+# 12/6 臺灣時間 12:00（= UTC 04:00）退房後，自動刪掉網站上的飯店房號檔（data/rooms.json）。
+# GitHub 排程可能晚 5–15 分鐘；網頁本身 12:00 起就不再顯示房號。也可以在 Actions 手動執行。
+name: rooms-off
+on:
+  schedule:
+    - cron: "0 4 6 12 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: score
+  cancel-in-progress: false
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove room numbers
+        run: |
+          [ -f data/rooms.json ] || { echo "already removed"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898181+github-actions[bot]@users.noreply.github.com"
+          git rm -q data/rooms.json
+          git commit -m "退房：移除飯店房號"
+          git pull --rebase -q && git push
