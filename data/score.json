@@ -1,0 +1,195 @@
+{
+ "total": 244,
+ "count": {
+  "A組": {
+   "teams": 0,
+   "people": 8
+  },
+  "B組": {
+   "teams": 0,
+   "people": 32
+  },
+  "C組": {
+   "teams": 0,
+   "people": 9
+  },
+  "D組": {
+   "teams": 0,
+   "people": 40
+  },
+  "E組": {
+   "teams": 0,
+   "people": 145
+  },
+  "F組": {
+   "teams": 0,
+   "people": 1
+  },
+  "G組": {
+   "teams": 0,
+   "people": 9
+  }
+ },
+ "records": [
+  {
+   "name": "蔡馥冲",
+   "number": "A06-1",
+   "gender": "男",
+   "category": "A組",
+   "group": "破風．湖光戰隊",
+   "gunTime": "02:53:58",
+   "totalSort": "1",
+   "modifidy": "",
+   "gSex": "男",
+   "gRank": 1
+  },
+  {
+   "name": "連倩立",
+   "number": "B17-1",
+   "gender": "女",
+   "category": "B組",
+   "group": "飛翼．山脈戰隊",
+   "gunTime": "01:27:31",
+   "totalSort": "1",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 1
+  },
+  {
+   "name": "王凌卿",
+   "number": "B18-1",
+   "gender": "女",
+   "category": "B組",
+   "group": "飛翼．山脈戰隊",
+   "gunTime": "01:35:54",
+   "totalSort": "7",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 7
+  },
+  {
+   "name": "盧靜足",
+   "number": "C08-1",
+   "gender": "",
+   "category": "C組",
+   "group": "長青．永續戰隊",
+   "gunTime": "01:37:22",
+   "totalSort": "1",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 1
+  },
+  {
+   "name": "毛小薇",
+   "number": "C09-1",
+   "gender": "",
+   "category": "C組",
+   "group": "長青．永續戰隊",
+   "gunTime": "02:13:50",
+   "totalSort": "3",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 2
+  },
+  {
+   "name": "吳素美",
+   "number": "D27-1",
+   "gender": "",
+   "category": "D組",
+   "group": "新火．未來戰隊",
+   "gunTime": "01:37:05",
+   "totalSort": "2",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 1
+  },
+  {
+   "name": "錢敬絨",
+   "number": "D28-1",
+   "gender": "",
+   "category": "D組",
+   "group": "新火．未來戰隊",
+   "gunTime": "01:48:38",
+   "totalSort": "5",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 2
+  },
+  {
+   "name": "廖苡嘉",
+   "number": "D29-1",
+   "gender": "",
+   "category": "D組",
+   "group": "新火．未來戰隊",
+   "gunTime": "01:48:40",
+   "totalSort": "6",
+   "modifidy": "",
+   "gSex": "女",
+   "gRank": 3
+  },
+  {
+   "name": "高介仲",
+   "number": "F01-1",
+   "gender": "",
+   "category": "F組",
+   "group": "共行．無界戰隊",
+   "gunTime": "00:23:43",
+   "totalSort": "1",
+   "modifidy": "",
+   "gSex": "男",
+   "gRank": 1
+  }
+ ],
+ "award": "✶**團體獎項**✶\n\n✶**個人獎項**✶\n✧ 全馬男子最速獎 **蔡馥冲**學長 第一\n\n✧ 半馬女子最速獎 **連倩立 小倩**學姐 第一\n✧ 半馬女子最速獎 **王凌卿 晨星**學姐 第七\n✧ 樂齡女子最速獎 **盧靜足 飛躍芙蓉**學姐 第一\n✧ 樂齡女子最速獎 **毛小薇 小薇**學姐 第二\n✧ 初生之犢女子最速獎 **吳素美**學姐 第一\n✧ 初生之犢女子最速獎 **錢敬絨**學姐 第二\n✧ 初生之犢女子最速獎 **廖苡嘉**學姐 第三",
+ "A": [
+  [
+   "A06-1",
+   "蔡馥冲",
+   "02:53:58",
+   "1"
+  ],
+  [
+   "A04-1",
+   "陳庭淯",
+   "02:59:10",
+   "2"
+  ],
+  [
+   "A02-1",
+   "陳振雄",
+   "03:11:51",
+   "3"
+  ],
+  [
+   "A03-1",
+   "黃世權",
+   "03:18:48",
+   "4"
+  ],
+  [
+   "A08-1",
+   "謝袖盈",
+   "03:23:19",
+   "5"
+  ],
+  [
+   "A07-1",
+   "張勝榮",
+   "03:42:02",
+   "6"
+  ],
+  [
+   "A01-1",
+   "張俊欽",
+   "03:47:39",
+   "7"
+  ],
+  [
+   "A05-1",
+   "莊耀松",
+   "03:48:05",
+   "8"
+  ]
+ ],
+ "updated": "12/06 14:00"
+}
