@@ -776,6 +776,24 @@ body:not(.show-arch) main > section.arch{display:none!important}
 .btn.ghost{background:transparent;color:inherit;border:1px solid var(--line);cursor:pointer;font:inherit}
 @media (max-width:900px){.dw{grid-template-columns:1fr}.dw-hero{max-width:520px}}
 @media (max-width:560px){.dw-grid{grid-template-columns:1fr}.dw-p{display:grid;grid-template-columns:120px 1fr}.dw-p img{height:100%;aspect-ratio:auto}}
+
+/* 12/7 感謝贊助：6 位贊助 */
+.spx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:8px 0 10px}
+.spx-c{display:grid;justify-items:center;text-align:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:14px 8px}
+.spx-c img{width:84px;height:84px;border-radius:50%;object-fit:cover;display:block}
+.spx-c img.logo{border-radius:10px;object-fit:contain;background:#fff}
+.spx-c b{font-size:16px}
+.spx-c span{font-size:13px;color:var(--muted);line-height:1.4}
+.spx-note{font-weight:700;margin:6px 0 30px}
+#thanks h3.sub{margin-top:30px}
+#thanks .dw + h3.sub{margin-top:40px}
+.dw-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dw-p.logo-p img{object-fit:contain;background:#fff;padding:12px}
+.rf-list{margin:6px 0 12px;padding-left:1.2em;line-height:1.9}
+#thanks .dw-hero img{max-height:460px;object-fit:cover;object-position:50% 30%}
+#thanks .dw-share{margin-top:34px}
+@media (max-width:900px){.spx{grid-template-columns:repeat(3,minmax(0,1fr))}.dw-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.spx{grid-template-columns:1fr 1fr}.dw-grid{grid-template-columns:1fr 1fr}.dw-p{display:block}.dw-p img{height:auto;aspect-ratio:4/3}}
 </style>
 <!-- Google Analytics 4：只記錄頁面瀏覽與幾個關鍵動作（查我的安排的組別、展開哪一段、加入行事曆、點慶功宴報名），
      不送姓名或任何個資。GA_ID 空白時完全不載入、不追蹤。 -->
@@ -856,7 +874,7 @@ body:not(.show-arch) main > section.arch{display:none!important}
     <ul id="menu">
       <li><a href="#results26">2026 戰績</a></li>
       <li><a href="#photos">比賽照片</a></li>
-      <li><a href="#drwang">感謝贊助</a></li>
+      <li><a href="#thanks">感謝贊助</a></li>
       <li><a href="#party">慶功宴</a></li>
       <li><a href="#mine">我的成績</a></li>
       <li><a href="#team">團隊資訊</a></li>
@@ -923,28 +941,58 @@ body:not(.show-arch) main > section.arch{display:none!important}
     </div>
   </section>
 
-  <section class="block wrap" id="drwang">
+  <section class="block wrap" id="thanks">
     <div class="sec-head">
       <div class="no">THANK YOU</div>
-      <h2>感謝贊助・王大夫一條根</h2>
-      <p>謝謝 <b>王凌卿 學姊（晨星）</b>和<b>王大夫一條根</b>。從賽前準備到賽後休息，一路陪著台大跑者，是這趟熱血旅程裡最好的運動夥伴！</p>
+      <h2>榮耀的背後，<br>有一群默默支持我們的夥伴</h2>
+      <p>恭喜所有選手及最棒的執行團隊！❤️ 特別感謝本次全國E馬的贊助單位及學長姐：</p>
     </div>
+    <div class="spx">
+        <div class="spx-c"><img class="face" src="img/sponsor-coco.jpg" alt="翁素蕙 會長" loading="lazy"><b>翁素蕙 會長</b><span>台大EMBA校友基金會</span></div>
+        <div class="spx-c"><img class="face" src="img/sponsor-lin.jpg" alt="林瑟宜 學姐" loading="lazy"><b>林瑟宜 學姐</b><span>三商集團（三商投控）</span></div>
+        <div class="spx-c"><img class="face" src="img/sponsor-anzhi.jpg" alt="蔡晉暉 學長" loading="lazy"><b>蔡晉暉 學長</b><span>開廣集團</span></div>
+        <div class="spx-c"><img class="face" src="img/sponsor-yang.jpg" alt="楊正大 學長" loading="lazy"><b>楊正大 學長</b><span></span></div>
+        <div class="spx-c"><img class="logo" src="img/drwang-logo.png" alt="王凌卿 學姐" loading="lazy"><b>王凌卿 學姐</b><span>王大夫一條根</span></div>
+        <div class="spx-c"><img class="logo" src="img/refen-logo.png" alt="葉小瑜 學姐" loading="lazy"><b>葉小瑜 學姐</b><span>RÉFEN 樂芬（113 EiMBA）</span></div>
+    </div>
+    <p class="spx-note">感謝學長姐們以不同的方式支持台大代表隊，成為選手與執行團隊最溫暖的後盾！</p>
+
+    <h3 class="sub">🌿 賽事贊助夥伴｜王大夫一條根</h3>
     <div class="dw">
-      <figure class="dw-hero"><img src="img/drwang-runner.jpg" alt="王凌卿學姊在 2026 全國E馬半馬組跑第 1 棒" loading="lazy"><figcaption>王凌卿 學姊在賽道上（半馬組第 1 棒）</figcaption></figure>
+      <figure class="dw-hero"><img src="img/drwang-runner.jpg" alt="王凌卿學姐在 2026 全國E馬半馬組跑第 1 棒" loading="lazy"><figcaption>王凌卿 學姐在賽道上（半馬組第 1 棒）</figcaption></figure>
       <div class="dw-body">
-        <div class="dw-brand"><img src="img/drwang-logo.png" alt="王大夫一條根 DR.WANG" loading="lazy"><span>王凌卿 學姊（晨星）<small>109C EMBA・王大夫一條根 營運長</small></span></div>
-        <p>這次王大夫一條根特別提供系列產品，讓大家體驗：</p>
+        <div class="dw-brand"><img src="img/drwang-logo.png" alt="王大夫一條根 DR.WANG" loading="lazy"><span>王大夫一條根<small>王凌卿 學姐（晨星）・109C EMBA</small></span></div>
+        <p>從賽前準備到賽後休息，陪伴跑者完成每一棒的挑戰。</p>
         <div class="dw-grid">
-        <figure class="dw-p"><img src="img/drwang-ointment.jpg" alt="王大夫一條根 躍動膏" loading="lazy"><figcaption><b>躍動膏</b><span>賽前賽後</span>搭配按摩，舒緩疲勞、肌肉放鬆。</figcaption></figure>
-        <figure class="dw-p"><img src="img/drwang-spray.jpg" alt="王大夫一條根 G動力運動噴劑" loading="lazy"><figcaption><b>G動力運動噴劑</b><span>外用按摩</span>運動前後隨時隨地都能保養，小巧瓶身方便帶著走。</figcaption></figure>
-        <figure class="dw-p"><img src="img/drwang-patch.jpg" alt="王大夫一條根 G動力紋身貼布" loading="lazy"><figcaption><b>G動力紋身貼布</b><span>時尚保養</span>遠紅外線及石墨烯添加，快速導流舒緩緊繃，運動保養也能很有型。</figcaption></figure>
+          <figure class="dw-p"><img src="img/drwang-ointment.jpg" alt="王大夫一條根 躍動膏" loading="lazy"><figcaption><b>躍動膏</b></figcaption></figure>
+          <figure class="dw-p"><img src="img/drwang-spray.jpg" alt="王大夫一條根 G動力運動噴劑" loading="lazy"><figcaption><b>G動力運動噴劑</b></figcaption></figure>
+          <figure class="dw-p"><img src="img/drwang-patch.jpg" alt="王大夫一條根 G動力紋身貼布" loading="lazy"><figcaption><b>G動力紋身貼布</b></figcaption></figure>
+          <figure class="dw-p logo-p"><img src="img/drwang-logo.png" alt="王大夫一條根 一條根貼倍靈貼布" loading="lazy"><figcaption><b>一條根貼倍靈貼布</b></figcaption></figure>
         </div>
-        <div class="dw-share">
-          <p><b>請學長姐幫忙曝光：</b>分享這次全國E馬的社群貼文時，帶上王大夫一條根的 Hashtag 和官方網站；有使用心得更好，謝謝大家！</p>
-          <p class="dw-tags"><span>#王大夫一條根</span> <span>#G動力運動噴劑</span> <span>#躍動膏</span> <span>#G動力紋身貼布</span> <span>#跑者的運動好夥伴</span> <span>#運動保養</span> <span>#突破自我</span> <span>#跑出精彩</span> <span>#一起跑得更遠</span></p>
-          <p><a class="btn" href="https://www.drwang1855.com.tw/zh-TW/" target="_blank" rel="noopener">王大夫一條根官方網站 ↗</a> <button type="button" class="btn ghost" id="dwCopy">複製 Hashtag</button></p>
-        </div>
+        <p>感謝王凌卿學姐對運動的支持，以及對每一位跑者的用心與照顧！</p>
+        <p><a class="btn" href="https://www.drwang1855.com.tw/zh-TW/" target="_blank" rel="noopener">王大夫一條根 品牌官網 ↗</a></p>
       </div>
+    </div>
+
+    <h3 class="sub">☀️ 賽事贊助夥伴｜RÉFEN 樂芬</h3>
+    <div class="dw">
+      <figure class="dw-hero"><img src="img/refen-product.jpg" alt="RÉFEN 樂芬金泌修護防曬安瓶" loading="lazy"><figcaption>RÉFEN 樂芬金泌修護防曬安瓶</figcaption></figure>
+      <div class="dw-body">
+        <div class="dw-brand"><img src="img/refen-logo.png" alt="RÉFEN 樂芬" loading="lazy"><span>RÉFEN 樂芬<small>葉小瑜 學姐・113 EiMBA</small></span></div>
+        <p>從起跑前的防曬到完賽後的照護，感謝葉小瑜學姐帶著 EiMBA 原創品牌為跑者加油！</p>
+        <ul class="rf-list">
+          <li>RÉFEN 樂芬金泌修護防曬安瓶</li>
+          <li>日安健康診所－運動恢復專屬方案</li>
+          <li>晶翎美型診所－賽後肌膚與外觀保養專屬方案</li>
+        </ul>
+        <p><a class="btn" href="https://goodday.cc/care/ntu-emba-recovery.html" target="_blank" rel="noopener">日安健康診所 ↗</a> <a class="btn" href="https://paysdesfees-emba-2026.netlify.app" target="_blank" rel="noopener">晶翎美型診所 ↗</a></p>
+      </div>
+    </div>
+
+    <div class="dw-share">
+      <p><b>一個人的跑步，變成一群人的熱血與感動。</b><br>謝謝每一位支持台大、陪伴台大的夥伴，讓我們一起跑得更遠、跑得更精彩！❤️</p>
+      <p class="dw-tags"><span>#全國EMBA馬拉松接力賽</span> <span>#台大EMBA代表隊</span> <span>#台大EMBA戈友會</span> <span>#台大EMBA門外社</span> <span>#台大EMBA校友基金會</span> <span>#三商投控</span> <span>#開廣集團</span> <span>#王大夫一條根</span> <span>#REFEN樂芬</span> <span>#台大的驕傲</span></p>
+      <p><button type="button" class="btn ghost" id="dwCopy">複製 Hashtag</button></p>
     </div>
   </section>
 
@@ -2597,7 +2645,7 @@ document.getElementById("archBtn").addEventListener("click", () => showArch(!doc
 /* 王大夫 Hashtag 一鍵複製 */
 (() => { const b = document.getElementById("dwCopy"); if (!b) return;
   b.addEventListener("click", async () => {
-    const t = [...document.querySelectorAll("#drwang .dw-tags span")].map(s => s.textContent).join(" ") + "\nhttps://www.drwang1855.com.tw/zh-TW/";
+    const t = [...document.querySelectorAll("#thanks .dw-tags span")].map(s => s.textContent).join("\n");
     try { await navigator.clipboard.writeText(t); b.textContent = "已複製 ✓"; } catch (e) { b.textContent = "請長按文字複製"; }
     setTimeout(() => b.textContent = "複製 Hashtag", 2000); }); })();
 </script>
