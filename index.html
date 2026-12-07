@@ -303,6 +303,7 @@ h3.sub{font-size:19px;font-weight:900;margin:40px 0 14px}
 .gift{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
 .gift .shot{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 50%;border-radius:10px;display:block}
 .plan-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.plan-sum[hidden]{display:none}
 .plan-sum div{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .plan-sum small{display:block;font-size:12px;color:var(--muted)}
 .plan-sum b{font-size:24px;font-weight:900}
@@ -714,6 +715,67 @@ body::before{background:var(--flame)}
 .side-stack .pic{margin:0}
 .side-stack .pic img{height:auto;aspect-ratio:2 / 1;object-fit:cover}
 @media (max-width:760px){.side-stack .pic.more{display:none}}
+
+/* 12/7 賽後版：照片牆、存檔區 */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pgrid figure{margin:0}
+.pgrid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+.pgrid figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.champ .g small{font-weight:600;font-size:13px;color:var(--on-dark-muted)}
+.live.live-plain{border:0;padding:0;margin-top:0}
+.arch-head{margin-top:48px;padding:22px 0;border-top:2px solid var(--line, #ddd)}
+.arch-head h2{margin:0 0 6px}
+.arch-head p{color:var(--muted);margin:0 0 12px}
+body:not(.show-arch) main > section.arch{display:none!important}
+@media (max-width:760px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.arch-head{padding:16px}}
+
+/* 12/7 第二輪：個人前 10 名、兩天重點回顧 */
+.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pgrid + h3.sub{margin-top:28px}
+.ind26{margin:22px 0 8px}
+.ind26 h3{margin:0 0 10px}
+.ind-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ind{border:1px solid var(--line,#ddd);border-radius:10px;padding:12px 14px}
+.ind h4{margin:0 0 6px;font-size:15px}
+.ind ol{list-style:none;margin:0;padding:0}
+.ind li{display:grid;grid-template-columns:3.4em 1fr auto;gap:6px;padding:4px 0;border-top:1px dashed var(--line,#e5e5e5);font-size:14px}
+.ind li:first-child{border-top:0}
+.ind .rk{color:var(--muted)}
+.ind .t{font-variant-numeric:tabular-nums;color:var(--muted)}
+.recap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rc-day{border:1px solid var(--line,#ddd);border-radius:12px;padding:16px 18px}
+.rc-day h3{margin:0 0 8px}
+.rc-day h3 small{font-weight:500;color:var(--muted);margin-left:8px;font-size:14px}
+.rc-day ol{list-style:none;margin:0;padding:0}
+.rc-day li{display:grid;grid-template-columns:3.6em 1fr;padding:6px 0;border-top:1px dashed var(--line,#e5e5e5)}
+.rc-day li:first-child{border-top:0}
+.rc-day li small{grid-column:2;color:var(--muted);font-size:12px}
+.rc-day time{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.ind-grid{grid-template-columns:1fr 1fr}.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.recap,.ind-grid{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 12/7 王大夫一條根 贊助曝光 */
+.dw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.dw-hero{margin:0}
+.dw-hero img{width:100%;height:auto;border-radius:12px;display:block}
+.dw-hero figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.dw-brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.dw-brand img{width:76px;height:auto}
+.dw-brand span{font-weight:800;font-size:18px}
+.dw-brand small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.dw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+.dw-p{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface,#fff)}
+.dw-p img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;display:block}
+.dw-p figcaption{padding:10px 12px;font-size:14px;line-height:1.6}
+.dw-p b{display:block;font-size:16px}
+.dw-p span{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:2px 0 4px}
+.dw-share{border-left:4px solid var(--flame,#e5532d);padding:4px 0 4px 14px}
+.dw-share p{margin:6px 0}
+.dw-tags{display:flex;flex-wrap:wrap;gap:6px}
+.dw-tags span{font-size:13px;background:var(--surface,#f4f4f4);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.btn.ghost{background:transparent;color:inherit;border:1px solid var(--line);cursor:pointer;font:inherit}
+@media (max-width:900px){.dw{grid-template-columns:1fr}.dw-hero{max-width:520px}}
+@media (max-width:560px){.dw-grid{grid-template-columns:1fr}.dw-p{display:grid;grid-template-columns:120px 1fr}.dw-p img{height:100%;aspect-ratio:auto}}
 </style>
 <!-- Google Analytics 4：只記錄頁面瀏覽與幾個關鍵動作（查我的安排的組別、展開哪一段、加入行事曆、點慶功宴報名），
      不送姓名或任何個資。GA_ID 空白時完全不載入、不追蹤。 -->
@@ -747,44 +809,44 @@ body::before{background:var(--flame)}
   <div class="m-count" id="mCount" aria-live="off"></div>
 </section>
 <section class="bento wrap" aria-label="首頁重點">
-  <a class="tile main" href="#schedule" style="--img:url(img/hero.jpg)">
+  <a class="tile main" href="#results26" style="--img:url(img/hero-2026.jpg)">
     <h1>一起出發<br>一起到達</h1>
-    <div class="big">12.05–06</div>
-    <div class="sub">花蓮・國立東華大學（壽豐校區）</div>
+    <div class="big">3 冠</div>
+    <div class="sub">全馬、半馬、樂齡團體冠軍・6 隊上台領團體獎</div>
     <div class="count" id="countdown" aria-live="off"></div>
     <p class="cheer" id="cheer"></p>
-    <span class="cta yellow">兩天行程<i>→</i></span>
+    <span class="cta yellow">2026 戰績<i>→</i></span>
   </a>
-  <a class="tile wide" href="#team" style="--img:url(img/finish.jpg)">
+  <a class="tile wide" href="#team" style="--img:url(img/finish-2026.jpg)">
     <h2>台大代表隊</h2>
     <div class="big">52<small>人</small></div>
     <div class="sub">全馬 10・半馬 11・樂齡 10・新生 15・共融 2・工作人員 4（許雅文兼全馬、盧靜足兼樂齡；半馬含候補 1）</div>
     <span class="cta blue">團隊資訊<i>→</i></span>
   </a>
-  <a class="tile" href="#schedule" style="--img:url(img/startline.jpg)">
-    <div class="big">07:30</div>
-    <div class="sub">12/6 A 組（全馬）起跑</div>
-    <span class="cta white">起跑時間<i>→</i></span>
+  <a class="tile" href="#photos" style="--img:url(img/startline-2026.jpg)">
+    <div class="big">1,460</div>
+    <div class="sub">張比賽照片＋4 段影片，可下載原檔</div>
+    <span class="cta white">看照片<i>→</i></span>
   </a>
-  <a class="tile" href="#travel" style="--img:url(img/depart.jpg)">
-    <div class="big">408</div>
-    <div class="sub">12/5 臺北 07:20 → 花蓮 09:35</div>
-    <span class="cta white">交通住宿<i>→</i></span>
+  <a class="tile" href="#party" style="--img:url(img/depart-2026.jpg)">
+    <div class="big">12/21</div>
+    <div class="sub">慶功宴・神旺潮品集 忠孝店 18:30</div>
+    <span class="cta white">慶功宴<i>→</i></span>
   </a>
 </section>
 <section class="intro wrap">
   <div class="itext">
-    <h2>花蓮見，<br>東華大學見。</h2>
-    <p>兩天一夜，從臺北搭 408 出發，晚上選手之夜，隔天東華大學開跑，搭 419 回臺北。這份手冊整理了行程、交通、服裝和路線，出發前請看過一遍。</p>
+    <h2>謝謝大家，<br>花蓮辛苦了。</h2>
+    <p>第 14 屆全國E馬，台大 52 人一起出發、一起到達。這裡整理了 2026 的成績和照片；12/21 慶功宴再聚一次。行程、交通這些行前資訊收在最下面的「行前資訊（存檔）」。</p>
   </div>
   <ul class="ilinks">
-    <li><a href="#mine">我的安排<span>車次・餐食・住宿</span></a></li>
-    <li><a href="#dress">團隊服裝<span>選手之夜・比賽日</span></a></li>
-    <li><a href="#route">競賽路線<span>單圈約 4.2 公里</span></a></li>
-    <li><a href="#raceinfo">競賽資訊<span>大會流程</span></a></li>
-    <li><a href="#links">常用連結<span>大會網站・表單・地圖</span></a></li>
+    <li><a href="#results26">2026 戰績<span>團體名次・成績</span></a></li>
+    <li><a href="#photos">比賽照片<span>1,460 張・可下載</span></a></li>
+    <li><a href="#party">慶功宴<span>12/21（一）18:30</span></a></li>
+    <li><a href="#mine">我的成績<span>選名字查詢</span></a></li>
+    <li><a href="#archive">行前資訊（存檔）<span>行程・交通・服裝・路線</span></a></li>
   </ul>
-  <figure class="ipic"><img src="img/fun.jpg" alt="2025 台大EMBA歡樂組造型合照" loading="lazy" width="1200" height="800"><figcaption>2025 歡樂組</figcaption></figure>
+  <figure class="ipic"><img src="img/fun-2026.jpg" alt="2026 台大EMBA代表隊在吉安慶修院燈籠下合照" loading="lazy" width="1200" height="798"><figcaption>2026 吉安慶修院</figcaption></figure>
 </section>
 
 <nav class="nav" aria-label="主選單">
@@ -792,130 +854,166 @@ body::before{background:var(--flame)}
     <a class="brand" href="#top">台大EMBA <em>2026 全國E馬</em></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">選單</button>
     <ul id="menu">
-      <li><a href="#mine">我的安排</a></li>
-      <li><a href="#schedule">兩天行程</a></li>
-      <li><a href="#raceinfo">競賽資訊</a></li>
-      <li><a href="#travel">交通住宿</a></li>
-      <li><a href="#dress">團隊服裝</a></li>
-      <li><a href="#route">競賽路線</a></li>
+      <li><a href="#results26">2026 戰績</a></li>
+      <li><a href="#photos">比賽照片</a></li>
+      <li><a href="#drwang">感謝贊助</a></li>
+      <li><a href="#party">慶功宴</a></li>
+      <li><a href="#mine">我的成績</a></li>
       <li><a href="#team">團隊資訊</a></li>
-      <li><a href="#prep">行前準備</a></li>
-      <li><a href="#links">常用連結</a></li>
+      <li><a href="#history">歷屆回顧</a></li>
+      <li><a href="#archive">行前資訊</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="facts"><div class="wrap" id="facts"></div></div>
 
-<!-- 比賽日即時成績：GitHub Actions 每 5 分鐘把大會成績寫到 data/score.json；12/6 08:00 起（或網址加 ?live）才顯示。
-     放在 main 外面，不影響手機版章節編號。 -->
-<div class="wrap live" id="live" hidden>
-  <div class="live-head">
-    <h2><span class="live-dot"></span>即時成績 <small>12/6 大會公布</small></h2>
-    <a class="btn" href="https://score.focusline.com.tw/focusline/61206LO" target="_blank" rel="noopener">大會成績查詢 ↗</a>
-  </div>
-  <p class="live-note" id="liveNote">12/6 08:00–11:00 自動更新，約 5–15 分鐘一次；最新、最正式的成績以大會網站為準。</p>
-  <div id="liveBody"></div>
-</div>
-
 <main>
-  <section class="block wrap" id="mine">
+  <section class="block wrap" id="results26">
     <div class="sec-head">
-      <div class="no">SECTION 01</div>
-      <h2>我的安排</h2>
-      <p>選你的名字，看自己的臺鐵、遊覽車、餐食和住宿。</p>
+      <div class="no">2026 RESULTS</div>
+      <h2>2026 第14屆 台大戰績</h2>
+      <p>東華大學這一屆，台大拿下全馬、半馬、樂齡三個組別的團體冠軍，共 6 隊上台領團體獎；個人各組男女前 10 名，台大有 27 人上榜。<a href="https://score.focusline.com.tw/focusline/61206LO" target="_blank" rel="noopener">大會成績查詢 ↗</a></p>
     </div>
-    <div class="plan-sum" id="planSum"></div>
-    <div class="plan" id="plan"></div>
-  </section>
-  <!-- 手機版：我的安排下面接三個關鍵時間＋快速選單（電腦版不顯示） -->
-  <div class="mhub m-only">
-    <ol class="m-key">
-      <li><span>12/5 07:20</span><b>臺北車站 408 出發</b></li>
-      <li><span>12/6 07:30</span><b>A 組（全馬）起跑</b></li>
-      <li><span>12/6 13:53</span><b>花蓮 419 回臺北</b></li>
-    </ol>
-    <nav class="m-grid" aria-label="手機版快速選單">
-      <a href="#schedule"><i>02</i><b>兩天行程</b><small>時間軸</small></a>
-      <a href="#raceinfo"><i>03</i><b>競賽資訊</b><small>大會流程</small></a>
-      <a href="#travel"><i>04</i><b>交通住宿</b><small>臺鐵・遊覽車・飯店</small></a>
-      <a href="#dress"><i>05</i><b>團隊服裝</b><small>選手之夜・比賽日</small></a>
-      <a href="#route"><i>06</i><b>競賽路線</b><small>單圈約 4.2 公里</small></a>
-      <a href="#team"><i>07</i><b>團隊名單</b><small>各隊棒次・隊長</small></a>
-      <a href="#party"><i>08</i><b>慶功宴</b><small>12/21・11/30 前報名</small></a>
-      <a href="#training"><i>09</i><b>週二團練</b><small>門外社</small></a>
-      <a href="#prep"><i>10</i><b>行前準備</b><small>清單打勾</small></a>
-      <a href="#links"><i>11</i><b>常用連結</b><small>大會網站・地圖</small></a>
-      <a href="#history"><i>12</i><b>回顧與故事</b><small>歷屆戰績・榮耀</small></a>
-      <a href="#mtop"><i>↑</i><b>回到最上面</b><small>倒數・日期</small></a>
-    </nav>
-  </div>
-
-  <section class="block wrap" id="schedule">
-    <div class="sec-head">
-      <div class="no">SECTION 02</div>
-      <h2>兩天主要活動時間軸</h2>
-      <p>台大團隊自行安排的行程標示 <span class="tag ntu">台大安排</span>，大會正式流程標示 <span class="tag org">大會公告</span>。尚未確認的項目一律標示 <span class="tbd">待安排</span>。</p>
+    <div class="champs" id="champ26"></div>
+    <div class="ind26" id="indiv26"></div>
+    <h3 class="sub">各隊團體成績</h3>
+    <div class="live live-plain">
+      <p class="live-note" id="liveNote"></p>
+      <div id="liveBody"></div>
     </div>
-    <div class="tl" id="timeline"></div>
-    <div class="dsched" id="dsched"></div>
   </section>
 
-  <section class="block wrap" id="raceinfo">
+  <section class="block wrap" id="photos">
     <div class="sec-head">
-      <div class="no">SECTION 03</div>
-      <h2>詳細競賽資訊</h2>
-      <p>12/6（日）大會正式流程。<b>所有時間以 2026 大會公告為準</b>，尚未取得公告的項目標示 <span class="tbd">待安排</span>。</p>
+      <div class="no">PHOTOS</div>
+      <h2>2026 比賽照片</h2>
+      <p>攝影師拍了 1,460 張照片和 4 段影片，分成 Day 1（出發、慶修院、試跑、選手之夜）、Day 2（比賽日）、Video 三個資料夾，不用密碼，可以直接下載原檔。</p>
+      <p><a class="btn" href="http://u.pc.cd/bJu" target="_blank" rel="noopener">看全部照片（pCloud 相簿）↗</a></p>
     </div>
-    <div class="split">
-      <div class="tbl-wrap"><table class="tbl" id="raceTable">
-        <thead><tr><th scope="col">時間</th><th scope="col">項目</th><th scope="col">說明</th><th scope="col">來源</th></tr></thead>
-        <tbody></tbody>
-      </table></div>
-      <div class="side-stack">
-        <figure class="pic side"><img src="img/startline.jpg" alt="2025 全國EMBA校園馬拉松接力賽起跑線" loading="lazy" width="1200" height="675"><figcaption>2025 起跑線</figcaption></figure>
-        <figure class="pic side more"><img src="img/relay.jpg" alt="2025 台大EMBA選手接棒瞬間" loading="lazy" width="1200" height="800"><figcaption>2025 接棒瞬間</figcaption></figure>
-        <figure class="pic side more"><img src="img/award.jpg" alt="2025 台大EMBA選手頒獎合照" loading="lazy" width="1200" height="800"><figcaption>2025 頒獎台上的台大</figcaption></figure>
+    <h3 class="sub">比賽中</h3>
+    <div class="pgrid">
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-399-2026.jpg" alt="2026 全國E馬 台大EMBA 起跑線上，接力棒舉起來" loading="lazy" width="1000" height="665"></a><figcaption>起跑線上，接力棒舉起來</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-405-2026.jpg" alt="2026 全國E馬 台大EMBA B／C／D 組第 1 棒準備出發" loading="lazy" width="1000" height="665"></a><figcaption>B／C／D 組第 1 棒準備出發</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-375-2026.jpg" alt="2026 全國E馬 台大EMBA 全馬組第 1 棒就位" loading="lazy" width="1000" height="665"></a><figcaption>全馬組第 1 棒就位</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/startline-2026.jpg" alt="2026 全國E馬 台大EMBA 起跑前" loading="lazy" width="1000" height="665"></a><figcaption>起跑前</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-354-2026.jpg" alt="2026 全國E馬 台大EMBA 樂齡組衝過跑道" loading="lazy" width="1000" height="665" style="object-position:50% 18%"></a><figcaption>樂齡組衝過跑道</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-555-2026.jpg" alt="2026 全國E馬 台大EMBA 接力棒握緊" loading="lazy" width="1000" height="665"></a><figcaption>接力棒握緊</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-579-2026.jpg" alt="2026 全國E馬 台大EMBA 初生之犢組全力衝刺" loading="lazy" width="1000" height="665"></a><figcaption>初生之犢組全力衝刺</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-624-2026.jpg" alt="2026 全國E馬 台大EMBA 每一棒都是 4.2 公里" loading="lazy" width="1000" height="665"></a><figcaption>每一棒都是 4.2 公里</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-849-2026.jpg" alt="2026 全國E馬 台大EMBA 一路向前" loading="lazy" width="1000" height="665"></a><figcaption>一路向前</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-819-2026.jpg" alt="2026 全國E馬 台大EMBA 最後一段，加速" loading="lazy" width="1000" height="665"></a><figcaption>最後一段，加速</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-954-2026.jpg" alt="2026 全國E馬 台大EMBA 笑著跑完" loading="lazy" width="1000" height="665"></a><figcaption>笑著跑完</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/relay-2026.jpg" alt="2026 全國E馬 台大EMBA 接力棒交到下一棒" loading="lazy" width="1000" height="665"></a><figcaption>接力棒交到下一棒</figcaption></figure>
+    </div>
+    <h3 class="sub">出發・進場・頒獎</h3>
+    <div class="pgrid">
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/depart-2026.jpg" alt="2026 全國E馬 台大EMBA 12/5 臺北車站出發" loading="lazy" width="1000" height="665"></a><figcaption>12/5 臺北車站出發</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/fun-2026.jpg" alt="2026 全國E馬 台大EMBA 吉安慶修院" loading="lazy" width="1000" height="665"></a><figcaption>吉安慶修院</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/nightgroup-2026.jpg" alt="2026 全國E馬 台大EMBA 選手之夜" loading="lazy" width="1000" height="665"></a><figcaption>選手之夜</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-222-2026.jpg" alt="2026 全國E馬 台大EMBA 12/6 清晨，黑風旗就位" loading="lazy" width="1000" height="665"></a><figcaption>12/6 清晨，黑風旗就位</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/parade-2026.jpg" alt="2026 全國E馬 台大EMBA 持校牌進場" loading="lazy" width="1000" height="665"></a><figcaption>持校牌進場</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-252-2026.jpg" alt="2026 全國E馬 台大EMBA 台大EMBA代表隊舞台大合照" loading="lazy" width="1000" height="665"></a><figcaption>台大EMBA代表隊舞台大合照</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/award-2026.jpg" alt="2026 全國E馬 台大EMBA 臺灣大學上台領獎" loading="lazy" width="1000" height="665"></a><figcaption>臺灣大學上台領獎</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-171-2026.jpg" alt="2026 全國E馬 台大EMBA 團體獎座到手" loading="lazy" width="1000" height="665"></a><figcaption>團體獎座到手</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-147-2026.jpg" alt="2026 全國E馬 台大EMBA 個人獎上台" loading="lazy" width="1000" height="665"></a><figcaption>個人獎上台</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/race-312-2026.jpg" alt="2026 全國E馬 台大EMBA 賽後全隊比讚" loading="lazy" width="1000" height="665"></a><figcaption>賽後全隊比讚</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/finish-2026.jpg" alt="2026 全國E馬 台大EMBA 賽後全隊與門外社旗幟" loading="lazy" width="1000" height="665"></a><figcaption>賽後全隊與門外社旗幟</figcaption></figure>
+      <figure><a href="http://u.pc.cd/bJu" target="_blank" rel="noopener"><img src="img/dawn-2026.jpg" alt="2026 全國E馬 台大EMBA 比賽日清晨" loading="lazy" width="1000" height="665"></a><figcaption>比賽日清晨</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="drwang">
+    <div class="sec-head">
+      <div class="no">THANK YOU</div>
+      <h2>感謝贊助・王大夫一條根</h2>
+      <p>謝謝 <b>王凌卿 學姊（晨星）</b>和<b>王大夫一條根</b>。從賽前準備到賽後休息，一路陪著台大跑者，是這趟熱血旅程裡最好的運動夥伴！</p>
+    </div>
+    <div class="dw">
+      <figure class="dw-hero"><img src="img/drwang-runner.jpg" alt="王凌卿學姊在 2026 全國E馬半馬組跑第 1 棒" loading="lazy"><figcaption>王凌卿 學姊在賽道上（半馬組第 1 棒）</figcaption></figure>
+      <div class="dw-body">
+        <div class="dw-brand"><img src="img/drwang-logo.png" alt="王大夫一條根 DR.WANG" loading="lazy"><span>王凌卿 學姊（晨星）<small>109C EMBA・王大夫一條根 營運長</small></span></div>
+        <p>這次王大夫一條根特別提供系列產品，讓大家體驗：</p>
+        <div class="dw-grid">
+        <figure class="dw-p"><img src="img/drwang-ointment.jpg" alt="王大夫一條根 躍動膏" loading="lazy"><figcaption><b>躍動膏</b><span>賽前賽後</span>搭配按摩，舒緩疲勞、肌肉放鬆。</figcaption></figure>
+        <figure class="dw-p"><img src="img/drwang-spray.jpg" alt="王大夫一條根 G動力運動噴劑" loading="lazy"><figcaption><b>G動力運動噴劑</b><span>外用按摩</span>運動前後隨時隨地都能保養，小巧瓶身方便帶著走。</figcaption></figure>
+        <figure class="dw-p"><img src="img/drwang-patch.jpg" alt="王大夫一條根 G動力紋身貼布" loading="lazy"><figcaption><b>G動力紋身貼布</b><span>時尚保養</span>遠紅外線及石墨烯添加，快速導流舒緩緊繃，運動保養也能很有型。</figcaption></figure>
+        </div>
+        <div class="dw-share">
+          <p><b>請學長姐幫忙曝光：</b>分享這次全國E馬的社群貼文時，帶上王大夫一條根的 Hashtag 和官方網站；有使用心得更好，謝謝大家！</p>
+          <p class="dw-tags"><span>#王大夫一條根</span> <span>#G動力運動噴劑</span> <span>#躍動膏</span> <span>#G動力紋身貼布</span> <span>#跑者的運動好夥伴</span> <span>#運動保養</span> <span>#突破自我</span> <span>#跑出精彩</span> <span>#一起跑得更遠</span></p>
+          <p><a class="btn" href="https://www.drwang1855.com.tw/zh-TW/" target="_blank" rel="noopener">王大夫一條根官方網站 ↗</a> <button type="button" class="btn ghost" id="dwCopy">複製 Hashtag</button></p>
+        </div>
       </div>
     </div>
-    <div class="panel" id="raceNotes"></div>
   </section>
 
-  <section class="block wrap" id="travel">
+  <section class="block wrap" id="recap">
     <div class="sec-head">
-      <div class="no">SECTION 04</div>
-      <h2>交通與住宿</h2>
-      <p>三個主要地點、臺鐵去回程車次，以及花蓮當地遊覽車接駁。</p>
+      <div class="no">2 DAYS</div>
+      <h2>兩天重點回顧</h2>
+      <p>花蓮兩天的重點。完整行程、交通和集合細節收在最下面的<a href="#schedule">行前資訊（存檔）</a>。</p>
     </div>
-    <div class="places" id="places"></div>
-    <h3 class="sub">臺鐵車次</h3>
-    <div class="trains" id="trains"></div>
-    <h3 class="sub">花蓮當地接駁</h3>
-    <div class="panel" id="bus"></div>
-    <p class="sp-note">個人的車次、餐食、房型與室友，請見最上方 <a href="#mine">我的安排</a>。</p>
+    <div class="recap">
+      <div class="rc-day">
+        <h3>12/5（六）<small>出發日・選手之夜</small></h3>
+        <ol>
+          <li><time>07:20</time>臺鐵 408 從臺北出發，車站前全隊合照</li>
+          <li><time>10:00</time>張家樹屋、吉安慶修院</li>
+          <li><time>12:30</time>銘師父餐廳午餐</li>
+          <li><time>14:30</time>入住理想大地，逛星巴克花蓮理想門市<small>感謝 戈20 草上飛 協助安排</small></li>
+          <li><time>16:30</time>東華大學試跑</li>
+          <li><time>18:00</time>夜市旁選手之夜</li>
+        </ol>
+      </div>
+      <div class="rc-day">
+        <h3>12/6（日）<small>比賽日・返程</small></h3>
+        <ol>
+          <li><time>05:00</time>理想大地集合出發，05:30 東華大學報到</li>
+          <li><time>06:30</time>持臺灣大學校牌、黑風旗進場</li>
+          <li><time>07:30</time>全馬起跑；07:35 半馬、樂齡、初生之犢；09:30 共融組</li>
+          <li><time>09:45</time>頒獎：全馬、半馬、樂齡團體冠軍，6 隊上台，個人前 10 名 27 人次</li>
+          <li><time>11:20</time>全體大合照</li>
+          <li><time>13:53</time>臺鐵 419 回臺北，16:20 平安到家</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
-  <section class="block wrap" id="dress">
+  <!-- 手機版：戰績下面接三個重點＋快速選單（電腦版不顯示） -->
+  <div class="mhub m-only">
+    <ol class="m-key">
+      <li><span>全馬・半馬・樂齡</span><b>團體冠軍 3 座</b></li>
+      <li><span>比賽照片</span><b><a href="#photos">1,460 張，可下載</a></b></li>
+      <li><span>12/21（一）18:30</span><b><a href="#party">慶功宴・神旺潮品集</a></b></li>
+    </ol>
+  </div>
+
+  <section class="block wrap" id="party">
     <div class="sec-head">
-      <div class="no">SECTION 05</div>
-      <h2>團隊服裝</h2>
-      <p>沿用 2025 年台大代表隊服裝規範。請在選手之夜與比賽日進場時穿著統一服裝。</p>
+      <div class="no">SAVE THE DATE</div>
+      <h2>全國E馬慶功宴<br>暨感恩餐會</h2>
+      <p>賽後再聚一次，謝謝每一位隊員與贊助的學長姐。</p>
     </div>
-    <div class="dress" id="dressList"></div>
+    <div class="split">
+      <div class="panel" id="partyBox" style="margin-top:0"></div>
+      <figure class="pic side"><img src="img/party.jpg" alt="2025 全國E馬慶功宴台大EMBA全體合照" loading="lazy" width="1200" height="675"><figcaption>2025 慶功宴全體合照（示意）</figcaption></figure>
+    </div>
   </section>
 
-  <section class="block wrap" id="route">
+  <section class="block wrap" id="mine">
     <div class="sec-head">
-      <div class="no">SECTION 06</div>
-      <h2>競賽路線</h2>
-      <p>東華大學校園賽道，起終點在田徑場司令台前，單圈約 4.2 公里。賽道資訊以大會官方版本為準。</p>
+      <div class="no">MY RESULT</div>
+      <h2>我的成績</h2>
+      <p>選你的名字，看自己隊伍的成績、名次和慶功宴回覆狀態。</p>
     </div>
-    <div id="routeBox"></div>
+    <div class="plan-sum" id="planSum" hidden></div>
+    <div class="plan" id="plan"></div>
   </section>
 
   <section class="block wrap" id="team">
     <div class="sec-head">
-      <div class="no">SECTION 07</div>
+      <div class="no">TEAM</div>
       <h2>團隊與重要資訊</h2>
       <p>執行團隊、各組隊員、分車與住宿安排、緊急聯絡方式。名單確認後陸續更新。</p>
     </div>
@@ -935,50 +1033,9 @@ body::before{background:var(--flame)}
     <div class="award-card" id="awardCard"></div>
     <div class="info-grid" id="teamInfo"></div>
     <div class="duo">
-      <figure class="pic"><img src="img/team-full-2025.jpg" alt="2025 台大全馬飆風隊十位選手掛獎牌合照" loading="lazy" width="1200" height="675"><figcaption>2025 台大全馬組（全馬競飆組冠軍）</figcaption></figure>
-      <figure class="pic"><img src="img/banquet.jpg" alt="2025 台大EMBA代表隊行前聚餐合照" loading="lazy" width="1200" height="800"><figcaption>2025 台大代表隊聚餐</figcaption></figure>
+      <figure class="pic"><img src="img/teamaward-2026.jpg" alt="2026 台大EMBA代表隊持隊旗上台領獎" loading="lazy" width="1200" height="798"><figcaption>2026 台大上台領團體獎</figcaption></figure>
+      <figure class="pic"><img src="img/nightgroup-2026.jpg" alt="2026 選手之夜台大EMBA合照" loading="lazy" width="1200" height="798"><figcaption>2026 選手之夜</figcaption></figure>
     </div>
-  </section>
-
-  <section class="block wrap" id="party">
-    <div class="sec-head">
-      <div class="no">SAVE THE DATE</div>
-      <h2>全國E馬慶功宴<br>暨感恩餐會</h2>
-      <p>賽後再聚一次，謝謝每一位隊員與贊助的學長姐。</p>
-    </div>
-    <div class="split">
-      <div class="panel" id="partyBox" style="margin-top:0"></div>
-      <figure class="pic side"><img src="img/party.jpg" alt="2025 全國E馬慶功宴台大EMBA全體合照" loading="lazy" width="1200" height="675"><figcaption>2025 慶功宴全體合照（示意）</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="block wrap" id="training">
-    <div class="sec-head">
-      <div class="no">TRAINING</div>
-      <h2>每週二晚上・門外社團練</h2>
-      <p>為全國E馬做準備，每週二晚上和門外社一起練間歇跑。<br>一個人跑得快，一群人跑得遠。</p>
-    </div>
-    <div class="panel" id="trainBox" style="margin-top:0"></div>
-    <div class="plan" id="planBox"></div>
-    <h3 class="sub">團練合照</h3>
-    <div id="trainPhotos"></div>
-  </section>
-
-  <section class="block wrap" id="prep">
-    <div class="sec-head">
-      <div class="no">CHECKLIST</div>
-      <h2>行前準備</h2>
-      <p>出發前請對照清單準備；費用補助以戈友會公告為準。</p>
-    </div>
-    <div class="prep" id="prepBox"></div>
-  </section>
-
-  <section class="block wrap" id="links">
-    <div class="sec-head">
-      <div class="no">SECTION 08</div>
-      <h2>常用連結</h2>
-    </div>
-    <div class="links" id="linkList"></div>
   </section>
 
   <section class="block wrap history" id="history">
@@ -1011,14 +1068,6 @@ body::before{background:var(--flame)}
     <div class="wall-more" id="wallMore"></div>
   </section>
 
-  <section class="block wrap" id="leaders">
-    <div class="sec-head">
-      <div class="no">2025 LEADERS</div>
-      <h2>2025 帶隊</h2>
-    </div>
-    <div class="leaders" id="leaderList"></div>
-  </section>
-
   <section class="block wrap" id="results">
     <div class="sec-head">
       <div class="no">2025 RESULTS</div>
@@ -1035,6 +1084,14 @@ body::before{background:var(--flame)}
     <div class="indiv" id="indivList"></div>
   </section>
 
+  <section class="block wrap" id="leaders">
+    <div class="sec-head">
+      <div class="no">2025 LEADERS</div>
+      <h2>2025 帶隊</h2>
+    </div>
+    <div class="leaders" id="leaderList"></div>
+  </section>
+
   <section class="block wrap" id="cradle">
     <div class="sec-head">
       <div class="no">FROM E TO GOBI</div>
@@ -1049,9 +1106,106 @@ body::before{background:var(--flame)}
     <p class="cr-note" id="crNote"></p>
   </section>
 
+  <div class="arch-head wrap" id="archive">
+    <h2>行前資訊（存檔）</h2>
+    <p>兩天行程、競賽資訊、交通住宿、服裝、路線、團練、行前準備和常用連結，活動結束後收在這裡。</p>
+    <button type="button" class="btn" id="archBtn" aria-expanded="false">展開行前資訊 ▾</button>
+  </div>
+
+  <section class="block wrap arch" id="schedule">
+    <div class="sec-head">
+      <div class="no">SECTION 02</div>
+      <h2>兩天主要活動時間軸</h2>
+      <p>台大團隊自行安排的行程標示 <span class="tag ntu">台大安排</span>，大會正式流程標示 <span class="tag org">大會公告</span>。尚未確認的項目一律標示 <span class="tbd">待安排</span>。</p>
+    </div>
+    <div class="tl" id="timeline"></div>
+    <div class="dsched" id="dsched"></div>
+  </section>
+
+  <section class="block wrap arch" id="raceinfo">
+    <div class="sec-head">
+      <div class="no">SECTION 03</div>
+      <h2>詳細競賽資訊</h2>
+      <p>12/6（日）大會正式流程。<b>所有時間以 2026 大會公告為準</b>，尚未取得公告的項目標示 <span class="tbd">待安排</span>。</p>
+    </div>
+    <div class="split">
+      <div class="tbl-wrap"><table class="tbl" id="raceTable">
+        <thead><tr><th scope="col">時間</th><th scope="col">項目</th><th scope="col">說明</th><th scope="col">來源</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="side-stack">
+        <figure class="pic side"><img src="img/startline-2026.jpg" alt="2026 台大EMBA選手起跑前" loading="lazy" width="1200" height="798"><figcaption>2026 起跑前</figcaption></figure>
+        <figure class="pic side more"><img src="img/relay-2026.jpg" alt="2026 台大EMBA選手手持接力棒" loading="lazy" width="1200" height="798"><figcaption>2026 接力棒交到下一棒</figcaption></figure>
+        <figure class="pic side more"><img src="img/award-2026.jpg" alt="2026 臺灣大學上台領獎" loading="lazy" width="1200" height="798"><figcaption>2026 頒獎台上的台大</figcaption></figure>
+      </div>
+    </div>
+    <div class="panel" id="raceNotes"></div>
+  </section>
+
+  <section class="block wrap arch" id="travel">
+    <div class="sec-head">
+      <div class="no">SECTION 04</div>
+      <h2>交通與住宿</h2>
+      <p>三個主要地點、臺鐵去回程車次，以及花蓮當地遊覽車接駁。</p>
+    </div>
+    <div class="places" id="places"></div>
+    <h3 class="sub">臺鐵車次</h3>
+    <div class="trains" id="trains"></div>
+    <h3 class="sub">花蓮當地接駁</h3>
+    <div class="panel" id="bus"></div>
+    <p class="sp-note">個人的車次、餐食、房型與室友，請見最上方 <a href="#mine">我的安排</a>。</p>
+  </section>
+
+  <section class="block wrap arch" id="dress">
+    <div class="sec-head">
+      <div class="no">SECTION 05</div>
+      <h2>團隊服裝</h2>
+      <p>沿用 2025 年台大代表隊服裝規範。請在選手之夜與比賽日進場時穿著統一服裝。</p>
+    </div>
+    <div class="dress" id="dressList"></div>
+  </section>
+
+  <section class="block wrap arch" id="route">
+    <div class="sec-head">
+      <div class="no">SECTION 06</div>
+      <h2>競賽路線</h2>
+      <p>東華大學校園賽道，起終點在田徑場司令台前，單圈約 4.2 公里。賽道資訊以大會官方版本為準。</p>
+    </div>
+    <div id="routeBox"></div>
+  </section>
+
+  <section class="block wrap arch" id="training">
+    <div class="sec-head">
+      <div class="no">TRAINING</div>
+      <h2>每週二晚上・門外社團練</h2>
+      <p>為全國E馬做準備，每週二晚上和門外社一起練間歇跑。<br>一個人跑得快，一群人跑得遠。</p>
+    </div>
+    <div class="panel" id="trainBox" style="margin-top:0"></div>
+    <div class="plan" id="planBox"></div>
+    <h3 class="sub">團練合照</h3>
+    <div id="trainPhotos"></div>
+  </section>
+
+  <section class="block wrap arch" id="prep">
+    <div class="sec-head">
+      <div class="no">CHECKLIST</div>
+      <h2>行前準備</h2>
+      <p>出發前請對照清單準備；費用補助以戈友會公告為準。</p>
+    </div>
+    <div class="prep" id="prepBox"></div>
+  </section>
+
+  <section class="block wrap arch" id="links">
+    <div class="sec-head">
+      <div class="no">SECTION 08</div>
+      <h2>常用連結</h2>
+    </div>
+    <div class="links" id="linkList"></div>
+  </section>
+
   <section class="closing">
-    <img src="img/parade.jpg" alt="2025 台大EMBA代表隊持隊旗進場" loading="lazy" width="1200" height="800">
-    <div class="wrap"><p class="eyebrow">SEE YOU IN HUALIEN</p><h2>一起出發，一起到達</h2></div>
+    <img src="img/parade-2026.jpg" alt="2026 台大EMBA代表隊持臺灣大學校牌進場" loading="lazy" width="1200" height="798">
+    <div class="wrap"><p class="eyebrow">SEE YOU NEXT YEAR</p><h2>一起出發，一起到達，明年全國E見</h2></div>
   </section>
 </main>
 
@@ -1079,7 +1233,7 @@ const DATA = {
   ],
   /* 電腦版「兩天行程」精簡時間表（和工作人員手冊同一種排法）；手機版仍用下面的 timeline 分頁。tbd: true 會加橘色虛線框 */
   sched: {
-    img: "img/depart.jpg", alt: "2025 台大EMBA代表隊車站前出發合照", cap: "2025 出發日全隊合照",
+    img: "img/depart-2026.jpg", alt: "2026 台大EMBA代表隊臺北車站出發合照", cap: "2026 出發日全隊合照（臺北車站）",
     days: [
       { label: "12/5（六）", sub: "出發日・選手之夜", items: [
         ["07:20", "臺鐵 408 臺北出發"], ["09:35", "花蓮火車站，上遊覽車"], ["10:00", "張家樹屋"], ["11:00", "吉安慶修院"],
@@ -1090,7 +1244,7 @@ const DATA = {
         ["12:50", "飯店集合上車，前往花蓮車站"], ["13:53", "臺鐵 419 回臺北"], ["16:20", "抵達臺北"] ] }
     ] },
   timeline: [
-    { date: "12/5（六）", title: "出發日", src: "ntu", img: "img/depart.jpg", alt: "2025 台大EMBA代表隊車站前出發合照", cap: "2025 出發日全隊合照",
+    { date: "12/5（六）", title: "出發日", src: "ntu", img: "img/depart-2026.jpg", alt: "2026 台大EMBA代表隊臺北車站出發合照", cap: "2026 出發日全隊合照（臺北車站）",
       train: { no: "408", from: "臺北", dep: "07:20", to: "花蓮", arr: "09:35" },
       items: [
         { t: "06:40–07:00", d: "臺北車站「東三門（內）」找領隊報到", s: "07:13 上車、07:20 準時發車，火車準時不等人。早餐請先自理，務必帶身分證件、健保卡" },
@@ -1104,14 +1258,14 @@ const DATA = {
         { t: "14:30", d: "參觀星巴克花蓮理想門市", s: "就在理想大地園區內，湖邊童話小屋，約 1 小時。特別感謝 戈20 草上飛 協助安排" }
       ] },
     /* 11/20 Will 更正第一天：16:30 東華大學、18:00 夜市旁選手之夜、回飯店 */
-    { date: "12/5（六）", title: "下午活動與選手之夜", src: "both", img: "img/night.jpg", alt: "2025 選手之夜台大EMBA團隊合照", cap: "2025 選手之夜",
+    { date: "12/5（六）", title: "下午活動與選手之夜", src: "both", img: "img/night-2026.jpg", alt: "2026 選手之夜台大EMBA團隊合照", cap: "2026 選手之夜",
       items: [
         { t: "16:30", d: "東華大學試跑", s: "12/5 東華停車不免費（第一小時免費）" },
         { t: "18:00", d: "夜市旁選手之夜", s: "花蓮東大門夜市旁・日出大道（黑白棋格區）；台大坐 92、93、97、98、99 桌，現場有小天使帶位" },
         { t: "19:30–20:00", d: "選手之夜結束", s: "大會安排提早結束，讓選手休息準備隔天比賽" },
         { t: "晚上", d: "返回理想大地渡假飯店" }
       ] },
-    { date: "12/6（日）", title: "比賽日・出發與整隊", src: "ntu", img: "img/dawn.jpg", alt: "2025 比賽日清晨台大EMBA帳篷集合", cap: "2025 比賽日清晨，台灣大學帳篷集合",
+    { date: "12/6（日）", title: "比賽日・出發與整隊", src: "ntu", img: "img/dawn-2026.jpg", alt: "2026 比賽日清晨台大EMBA持隊旗合照", cap: "2026 比賽日清晨，隊旗就位",
       items: [
         { t: "05:00", d: "理想大地「遊覽車停車場」集合", s: "可步行，或撥房間電話叫高爾夫球車前往；現場領早餐餐盒（三明治＋飲品）" },
         { t: "05:00 後", d: "搭遊覽車前往東華大學", s: "車程約 10–15 分鐘。東華周邊當天交管，遊覽車停放與上下車點由領隊依大會管制與現場人流調度，請留意群組訊息、配合領隊引導" },
@@ -1120,7 +1274,7 @@ const DATA = {
         { t: "06:30", d: "各校進場儀式（掌旗繞場）" },
         { t: "07:00", d: "開幕、貴賓致詞、大會操暖身" }
       ] },
-    { id: "race", date: "12/6（日）", title: "比賽起跑時間", src: "org", img: "img/relay.jpg", alt: "2025 台大EMBA選手接棒瞬間", cap: "2025 接棒瞬間",
+    { id: "race", date: "12/6（日）", title: "比賽起跑時間", src: "org", img: "img/relay-2026.jpg", alt: "2026 台大EMBA選手手持接力棒", cap: "2026 接力棒交到下一棒",
       items: [
         { t: "07:30", d: "A 組（全馬）", s: "跑道 7、8 道；需檢錄" },
         { t: "07:35", d: "B／C／D 組（半馬、樂齡、新生代）", s: "跑道 4–6 道" },
@@ -1128,7 +1282,7 @@ const DATA = {
         { t: "09:30", d: "F 組・共行・無礙戰隊（共融組）", s: "台大：高介仲、高紫萱；跑道 1–3 道" }
       ],
       note: "起跑時間依 12/2 領隊會議公開版簡報，正式時間以大會現場為準。" },
-    { date: "12/6（日）", title: "賽後活動與返程", src: "ntu", img: "img/award.jpg", alt: "2025 台大EMBA選手頒獎合照", cap: "2025 頒獎台上的台大",
+    { date: "12/6（日）", title: "賽後活動與返程", src: "ntu", img: "img/award-2026.jpg", alt: "2026 臺灣大學上台領獎", cap: "2026 頒獎台上的台大",
       train: { no: "419", from: "花蓮", dep: "13:53", to: "臺北", arr: "16:20" },
       items: [
         { t: "09:45", d: "頒獎開始", s: "B／C／D 組團體獎約 10:55–11:10；璀璨女力、永續樂齡 300 等獎，跑完直接到大會服務區領" },
@@ -1728,7 +1882,7 @@ if (DATA.plan) {
   document.getElementById("plan").innerHTML = `<select id="planWho" aria-label="選擇姓名"><option value="">選擇你的名字…</option>${
     groups.map(g => `<optgroup label="${g}">${P.people.map((p, i) => [p, i]).filter(([p]) => p.g === g)
       .sort((a, b) => rank(a[0].n) - rank(b[0].n)).map(([p, i]) => `<option value="${i}">${p.n}</option>`).join("")}</optgroup>`).join("")
-  }</select><div id="planCard"></div><p class="hint">資料更新：${P.updated}。有異動請找雅文或芊芊。</p>`;
+  }</select><div id="planCard"></div><p class="hint">成績以大會公布為準；慶功宴出席有異動請找雅文。</p>`;
   let ROOMS = {};   // 飯店房號，見最下面 loadRooms（只在 12/5–12/6 中午讀）
   const rows = [["臺鐵 12/5 去程", "go"], ["臺鐵 12/6 回程", "back"], ["遊覽車 12/5", "bus5"], ["遊覽車 12/6", "bus6"],
     ["12/5 午餐", "lunch"], ["12/5 選手之夜", "night"], ["12/6 早餐（飯店早餐改餐盒）", "bf"], ["12/6 午餐（便當）", "box"], ["12/5 住宿", "stay"]];
@@ -1860,17 +2014,9 @@ if (DATA.plan) {
       : st === "還不確定" ? `<dd class="no">還不確定</dd>`
       : `<dd class="no">尚未報名</dd>`;
     const alert = (st === "" || st === "還不確定")
-      ? `<div class="alert"><span>⚠ ${st === "" ? "你還沒報名慶功宴！" : "慶功宴還沒確定要不要來？"}請在 <b>${PARTY.due}前</b>回覆，方便先跟餐廳確認桌次。</span><a class="btn" href="${PARTY.url}">馬上報名 →</a></div>` : "";
-    const byTrain = /團體搭乘/.test(p.go + p.back);
-    card.innerHTML = `<div class="who">${p.n}${GOBI[p.n] ? `<em class="gobi">${GOBI[p.n]}</em>` : ""}<span>${p.team}</span></div>${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}${window.myScoreHTML ? window.myScoreHTML(p.n) : ""}${alert}<dl>${
-      rows.map(([k, f]) => {
-        // 搭團體台鐵的人，多顯示車次時間（大家最常問）
-        const tt = f === "go" && /408/.test(p[f]) ? "07:20 臺北開 → 09:35 到花蓮"
-          : f === "back" && /419/.test(p[f]) ? "13:53 花蓮開 → 16:20 到臺北"
-          : f === "stay" && ROOMS[p.n] ? `理想大地 ${ROOMS[p.n]} 號房（12/6 中午後不再顯示）` : "";
-        return `<div><dt>${k}</dt><dd${NO.test(p[f]) ? ' class="no"' : ""}>${p[f]}${tt ? `<small class="tt">${tt}</small>` : ""}</dd></div>`;
-      }).join("")
-    }${showerRow(p)}${p.n in TEE ? `<div><dt>大會贈送 T 恤（報名登記）</dt>${TEE[p.n] ? `<dd>${TEE[p.n]}</dd>` : `<dd class="no">報名時沒填，請找雅文</dd>`}</div>` : ""}<div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>${driveBox(p)}${awardsBox(p)}${byTrain ? `<p class="tip">🎫 <b>滿 65 歲（敬老）或帶 6–11 歲孩童的學長姐</b>：出發當天請<b>帶身分證件正本、提早到</b>，交給旅行社換臺鐵優惠票。</p>` : ""}`;
+      ? `<div class="alert"><span>⚠ ${st === "" ? "你還沒回覆 12/21 慶功宴！" : "12/21 慶功宴還沒確定要不要來？"}請盡快回覆，方便跟餐廳確認桌次。</span><a class="btn" href="${PARTY.url}">馬上回覆 →</a></div>` : "";
+    // 12/7 賽後：只留成績、慶功宴、獎項；車次、餐食、住宿、洗澡時間等行前資訊拿掉（資料還在 DATA.plan，只是不顯示）
+    card.innerHTML = `<div class="who">${p.n}${GOBI[p.n] ? `<em class="gobi">${GOBI[p.n]}</em>` : ""}<span>${p.team}</span></div>${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}${window.myScoreHTML ? window.myScoreHTML(p.n) : ""}${alert}<dl><div><dt>12/21 慶功宴</dt>${rsvpCell}</div></dl>`;
     try { localStorage.setItem("planWho", p.n); } catch (e) {}
   };
   try { const i = P.people.findIndex(p => p.n === localStorage.getItem("planWho")); if (i >= 0) { sel.value = i; sel.onchange(); } } catch (e) {}
@@ -2123,6 +2269,13 @@ const btn = document.getElementById("menuBtn"), menu = document.getElementById("
 btn.addEventListener("click", () => { const o = menu.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
 menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
 /* ---- 手機版（≤760px）：每個章節收成一列，點標題展開；電腦版 .mbody 是 display:contents，畫面不變 ---- */
+/* 行前資訊（存檔）：預設收起來，按鈕或站內連結展開 */
+function showArch(on) {
+  document.body.classList.toggle("show-arch", on);
+  const b = document.getElementById("archBtn");
+  if (b) { b.setAttribute("aria-expanded", on); b.textContent = on ? "收起行前資訊 ▴" : "展開行前資訊 ▾"; }
+}
+document.getElementById("archBtn").addEventListener("click", () => showArch(!document.body.classList.contains("show-arch")));
 (function mobileLayout() {
   const MQ = matchMedia("(max-width:760px)");
   const secs = [...document.querySelectorAll("main > section.block")];
@@ -2151,14 +2304,13 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
     const el = document.getElementById(id);
     if (el) el.insertAdjacentHTML("beforebegin", `<div class="m-sep m-only">${t}<span>${s}</span></div>`);
   };
-  sep("mine", "先看這裡", "選你的名字，下次打開會記得");
-  sep("schedule", "出發必看", "行程・交通・服裝・比賽");
-  sep("team", "團隊與活動", "名單・慶功宴・團練・連結");
-  sep("history", "回顧與故事", "歷屆戰績與大家的話");
+  sep("results26", "2026 戰果", "成績・照片・慶功宴");
+  sep("team", "團隊與回顧", "名單・歷屆戰績・大家的話");
   // 點到站內連結時，先把目標所在的章節打開，瀏覽器再捲過去
   const openFor = hash => {
     if (!hash || hash.length < 2) return;
     const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el && (el.id === "archive" || el.closest(".arch"))) showArch(true);   // 連到行前資訊（存檔）裡的段落：先展開
     const day = el && el.closest(".step[data-day]");         // 行程分頁電腦也有：連到 #race 要切到 12/6
     if (day && tl) setDay(day.dataset.day);
     if (!MQ.matches) return;
@@ -2273,16 +2425,11 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
   update();
   setInterval(update, 60 * 1000);
 })();
-/* 比賽日即時成績：讀 data/score.json（GitHub Actions 從大會 focusline 抓來、只留台大），每分鐘重讀一次 */
+/* 2026 成績：讀 data/score.json（12/6 GitHub Actions 從大會 focusline 抓來、只留台大）。
+   大會這次的資料是「一隊一筆」：姓名＝第 1 棒、編號＝隊號-1、成績＝全隊總成績、名次＝團體名次，沒有每一棒的個人成績。 */
 (function liveScore() {
-  const box = document.getElementById("live");
+  const box = document.getElementById("results26");
   if (!box) return;
-  // 12/6 臺灣時間 08:00 才出現；網頁在 08:00 前就開著的話，時間到自動出現（不用重新整理）
-  const START = Date.parse("2026-12-06T08:00:00+08:00");
-  const force = /[?&]live\b/.test(location.search);
-  const wait = START - Date.now();
-  if (wait > 0 && !force) { if (wait < 2 ** 31 - 1) setTimeout(liveScore, wait + 1000); return; }
-  box.hidden = false;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // 大會的接力隊一筆 = 全隊隊員姓名用「、」串起來（沒有隊名）；個人一筆 = 單一姓名。用我們的名單對回隊名和棒次。
   const split = s => String(s || "").split(/[、,，/\s]+/).filter(Boolean);
@@ -2296,7 +2443,7 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
   });
   const num = v => { const n = parseInt(v, 10); return isNaN(n) || n <= 0 ? null : n; };
   const open = new Set();
-  let D = null, last = "";
+  let D = null, last = "", LEGS = {}, LEGLIST = [];
   const build = d => {
     const T = {};
     const team = (name, cat) => (T[name] ||= { name, cat, rec: null, legs: {} });
@@ -2312,19 +2459,45 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
         const w = who[ns[0]];
         const t = team(w ? w.team : ns[0], r.category);
         t.cat = t.cat || r.category;
-        t.legs[w ? w.leg : 0] = { n: ns[0], rec: r };
+        // 這個組別沒有「多人一筆」的隊伍紀錄 → 這筆就是全隊成績（大會用第 1 棒的名字代表全隊）
+        if (!(d.count?.[r.category]?.teams)) t.rec = r;
+        else t.legs[w ? w.leg : 0] = { n: ns[0], rec: r };
       }
     });
+    // 個人成績：data/legs2026.json（大會現場公告的各組男女前 10 名，Will 12/7 整理），用姓名對回棒次
+    Object.values(T).forEach(t => Object.values(t.legs).forEach(l => {
+      const p = LEGS[l.n];
+      if (p && !l.rec) l.rec = { gunTime: p.time, gRank: p.rank, gSex: p.sex, cat: p.cat, modifidy: p.final ? "" : "賽中公告" };
+    }));
     return Object.values(T).filter(t => t.rec || Object.values(t.legs).some(l => l.rec));
   };
   const render = () => {
     if (!D) return;
     const teams = build(D), cats = {};
     teams.forEach(t => (cats[t.cat || "其他"] ||= []).push(t));
+    // 得獎：團體 A、B 組前 6、C、D 組前 5（12/2 領隊會議）；共融組另列
+    const TOP = { A: 6, B: 6, C: 5, D: 5 }, AW = { A: "全馬組", B: "半馬組", C: "樂齡組", D: "初生之犢組", F: "共融組" };
+    const CN = "零一二三四五六七八九十";
+    const wins = teams.map(t => ({ t, k: String(t.cat || "").charAt(0), r: num(t.rec?.totalSort) }))
+      .filter(x => x.r && (x.r <= (TOP[x.k] || 0) || (x.k === "F" && x.r === 1)))
+      .sort((a, b) => a.k.localeCompare(b.k) || a.r - b.r);
+    document.getElementById("champ26").innerHTML = wins.map(x => {
+      const all = D.count?.[x.t.cat]?.people || D.count?.[x.t.cat]?.teams;
+      return `<div class="champ"><div class="rk">${x.r}<small>${x.r === 1 ? "冠軍" : `第${CN[x.r]}名`}</small></div><div class="g">${AW[x.k]}${all > 1 ? `<small>（${all} 隊）</small>` : ""}</div><div class="t">${esc(x.t.name)}・${esc(x.t.rec.gunTime)}</div></div>`;
+    }).join("");
     document.getElementById("liveNote").textContent =
-      `最後更新 ${D.updated || ""}（12/6 08:00–11:00 約 5–15 分鐘更新一次）；點隊伍看每一棒的個人成績。最新、最正式的成績以大會網站為準。`;
+      `大會 12/6 公布的團體成績；點隊伍看每一棒。個人成績取自大會現場公告（各組男女前 10 名；B／C／D 組為 09:34 賽中公告），最正式的成績以大會網站為準。`;
+    const IND = document.getElementById("indiv26");
+    if (IND && LEGLIST.length) {
+      const by = {};
+      LEGLIST.forEach(p => (by[p.cat] ||= []).push(p));
+      IND.innerHTML = `<h3>個人前 10 名・台大 ${LEGLIST.length} 人</h3><div class="ind-grid">${Object.keys(by).sort().map(c =>
+        `<div class="ind"><h4>${esc(AW[c] || c)}</h4><ol>${by[c].sort((a, b) => (a.sex > b.sex ? 1 : a.sex < b.sex ? -1 : a.rank - b.rank)).map(p =>
+          `<li><span class="rk">${esc(p.sex)} ${esc(p.rank)}</span><b>${esc(p.n)}</b><span class="t">${esc(p.time)}</span></li>`).join("")}</ol></div>`).join("")}</div>`;
+    }
     document.getElementById("liveBody").innerHTML = Object.keys(cats).sort().map(c => {
-      const cnt = D.count?.[c] || {};
+      const cnt = Object.assign({}, D.count?.[c] || {});   // 複製一份，不要改到原始資料（build 要靠 teams=0 判斷「一隊一筆」）
+      if (!cnt.teams && cnt.people) cnt.teams = cnt.people;   // 一隊一筆：「個人」筆數就是隊數
       const rows = cats[c].sort((a, b) => (num(a.rec?.totalSort) ?? 1e9) - (num(b.rec?.totalSort) ?? 1e9)).map(t => {
         const r = t.rec || {}, legs = Object.entries(t.legs).sort((a, b) => a[0] - b[0]);
         const members = legs.map(([, l]) => l.n).join("、") || (t.members || []).join("、");
@@ -2333,9 +2506,9 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
           legs.map(([k, l]) => {
             const x = l.rec || {};
             return `<tr><td>${+k ? `第 ${k} 棒` : ""}</td><td>${esc(l.n)}</td><td class="t">${esc(x.gunTime) || "—"}</td>
-              <td>${x.gRank ? `${esc(x.gSex)}子第 <b class="r">${esc(x.gRank)}</b> 名` : num(x.totalSort) ? `第 <b class="r">${esc(x.totalSort)}</b> 名` : "—"}${x.modifidy ? `<small>${esc(x.modifidy)}</small>` : ""}</td></tr>`;
+              <td>${x.gRank ? `${esc(x.gSex)}子第 <b class="r">${esc(x.gRank)}</b> 名` : num(x.totalSort) ? `第 <b class="r">${esc(x.totalSort)}</b> 名` : `<small>公告只列前 10 名</small>`}${x.modifidy ? `<small>${esc(x.modifidy)}</small>` : ""}</td></tr>`;
           }).join("")}</tbody></table>`
-          : `<p class="live-note">大會還沒公布這隊的分段（個人）成績。</p>`;
+          : `<p class="live-note">隊員：${esc(members)}。</p>`;
         return `<tr class="team${isOpen ? " open" : ""}" data-team="${esc(t.name)}" tabindex="0" role="button" aria-expanded="${isOpen}">
             <td class="r">${num(r.totalSort) ? esc(r.totalSort) + (cnt.teams ? `<small>共 ${cnt.teams} 隊</small>` : "") : "—"}</td>
             <td><b>${esc(t.name)}</b> <span class="caret">${isOpen ? "▾" : "▸"}</span><small>${esc(members)}</small></td>
@@ -2360,17 +2533,23 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
     if (!D) return "";
     const w = who[name];
     const teams = build(D);
-    const t = w ? teams.find(x => x.name === w.team) : teams.find(x => Object.values(x.legs).some(l => l.n === name));
+    const t = w ? teams.find(x => x.name === w.team) : (teams.find(x => x.name === name || Object.values(x.legs).some(l => l.n === name))
+      || ((DATA.plan?.people || []).find(p => p.n === name)?.g?.startsWith("共融") ? teams.find(x => String(x.cat).startsWith("F")) : null));   // 共融組兩人一組，大會只列一個名字
     const leg = t && Object.values(t.legs).find(l => l.n === name);
     const me = leg?.rec, tr = t?.rec;
-    const cnt = D.count?.[t?.cat] || {};
+    const cnt = Object.assign({}, D.count?.[t?.cat] || {});
+    if (!cnt.teams && cnt.people) cnt.teams = cnt.people;
     const lines = [];
-    if (me) lines.push(`${w ? `第 ${w.leg} 棒　` : ""}<b>${esc(me.gunTime) || "—"}</b>${me.gRank ? `（${esc(me.gSex)}子第 ${esc(me.gRank)} 名）` : num(me.totalSort) ? `（個人第 ${esc(me.totalSort)} 名）` : ""}${me.modifidy ? `　${esc(me.modifidy)}` : ""}`);
-    if (tr) lines.push(`${esc(t.name)} 總成績 <b>${esc(tr.gunTime) || "—"}</b>${num(tr.totalSort) ? `，${esc(catLabel(t.cat))} 第 ${esc(tr.totalSort)} 名${cnt.teams ? `（共 ${cnt.teams} 隊）` : ""}` : ""}`);
-    if (!lines.length) return w ? `<div class="myscore"><h5>🏁 我的成績</h5><p>大會還沒公布，公布後會自動出現在這裡。</p></div>` : "";
-    return `<div class="myscore"><h5>🏁 我的成績</h5>${lines.map(l => `<p>${l}</p>`).join("")}<small>最後更新 ${esc(D.updated || "")}，以大會公布為準。</small></div>`;
+    if (me) lines.push(`${w ? `第 ${w.leg} 棒　` : ""}個人 <b>${esc(me.gunTime) || "—"}</b>${me.gRank ? `，${esc((AW0[me.cat] || "").replace("組", ""))}${esc(me.gSex)}子第 ${esc(me.gRank)} 名 🎉` : num(me.totalSort) ? `（個人第 ${esc(me.totalSort)} 名）` : ""}${me.modifidy ? `<small>（${esc(me.modifidy)}）</small>` : ""}`);
+    else if (w && LEGLIST.length) lines.push(`第 ${w.leg} 棒　個人成績：大會現場只公告各組男女前 10 名，完整個人成績等大會網站公布。`);
+    if (tr) lines.push(`${esc(t.name)} 總成績 <b>${esc(tr.gunTime) || "—"}</b>${num(tr.totalSort) ? `，${esc(catLabel(t.cat))} 第 ${esc(tr.totalSort)} 名${cnt.teams > 1 ? `（共 ${cnt.teams} 隊）` : ""}` : ""}`);
+    if (!lines.length) return w ? `<div class="myscore"><h5>🏁 我的成績</h5><p>大會沒有這一隊的成績資料。</p></div>` : "";
+    return `<div class="myscore"><h5>🏁 我的成績</h5>${lines.map(l => `<p>${l}</p>`).join("")}<small>團體成績為大會 12/6 公布；個人成績取自大會現場公告。</small></div>`;
   };
-  const load = () => fetch("data/score.json?t=" + Date.now(), { cache: "no-store" })
+  const AW0 = { A: "全馬組", B: "半馬組", C: "樂齡組", D: "初生之犢組", F: "共融組" };
+  const load = () => fetch("data/legs2026.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(j => { (j?.people || []).forEach(p => { LEGS[p.n] = p; }); LEGLIST = j?.people || []; })
+    .then(() => fetch("data/score.json?t=" + Date.now(), { cache: "no-store" }))
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if (!d || !Array.isArray(d.records) || !d.records.length) return;
@@ -2389,7 +2568,6 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
     })
     .catch(() => {});
   load();
-  setInterval(load, 60 * 1000);
 })();
 /* GA 單元曝光：某一段在畫面上（佔畫面一半以上，或整段的一半以上）連續 3 秒，記一次 section_view（每段每次開頁只記一次）。
    手機版收合的段落要點開才算。電腦、手機同一套算法；裝置別由 GA 自動區分。不送任何個資。 */
@@ -2415,6 +2593,13 @@ menu.addEventListener("click", e => { if (e.target.tagName === "A") { menu.class
     if (s && !seen.has(s.id)) setTimeout(() => { io.unobserve(s); io.observe(s); }, 50);
   });
 })();
+
+/* 王大夫 Hashtag 一鍵複製 */
+(() => { const b = document.getElementById("dwCopy"); if (!b) return;
+  b.addEventListener("click", async () => {
+    const t = [...document.querySelectorAll("#drwang .dw-tags span")].map(s => s.textContent).join(" ") + "\nhttps://www.drwang1855.com.tw/zh-TW/";
+    try { await navigator.clipboard.writeText(t); b.textContent = "已複製 ✓"; } catch (e) { b.textContent = "請長按文字複製"; }
+    setTimeout(() => b.textContent = "複製 Hashtag", 2000); }); })();
 </script>
 
 
