@@ -290,8 +290,8 @@ footer{color:var(--muted);font-size:13px;padding:22px 0 40px}
 <main class="wrap">
   <!-- 12/6 得獎名單：GitHub Actions 抓大會成績時自動整理（scripts/fetch_score.py → data/score.json 的 award），格式照 2023 強哥文章 -->
   <section id="award" hidden style="border:2px solid var(--flame);border-radius:12px;padding:16px 18px;margin-top:20px">
-    <div class="sh"><span class="k">🏆</span><h2>12/6 得獎名單（自動整理）</h2></div>
-    <p style="color:var(--muted);font-size:14px;margin:4px 0 10px">依大會成績 <b id="awardTime"></b> 自動整理，格式照 2023 強哥的文章。只列進入得獎名次的：團體 A、B 組前 6 隊、C、D 組前 5 隊；個人各組男女前 10 名（男女名次由成績自行排出，<b>以大會頒獎為準</b>）。花名只帶網站上有的，英文名請自己補。</p>
+    <div class="sh"><span class="k">🏆</span><h2>12/6 得獎名單（最終名次）</h2></div>
+    <p style="color:var(--muted);font-size:14px;margin:4px 0 10px">12/11 已依<b>大會最終成績公告</b>更正，與新聞稿的榮耀紀錄相同（比賽當天自動整理的快訊有誤，已替換）。格式照 2023 強哥的文章：團體獎項，加上個人各組男女前 10 名。花名只帶網站上有的，英文名請自己補。<b id="awardTime" hidden></b></p>
     <pre id="awardText" style="white-space:pre-wrap;background:var(--surface);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.7;margin:0"></pre>
     <button class="go" id="awardCopy" type="button" style="border:0;cursor:pointer;font:inherit;font-weight:700">複製名單</button>
   </section>
