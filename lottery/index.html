@@ -19,11 +19,12 @@ h1{margin:0;font-size:clamp(22px,3.2vw,44px);line-height:1.1;letter-spacing:.04e
 h1 b{color:var(--y)}
 #round{color:var(--dim);font-size:clamp(14px,1.4vw,20px);margin-top:.4vh}
 #stage{display:flex;align-items:center;justify-content:center;gap:2vw;width:100%;flex:1;min-height:0}
-.reel{width:min(36vw,60vh);aspect-ratio:3/4;background:var(--panel);border:4px solid var(--line);border-radius:22px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 60px #0008;transition:border-color .3s,transform .3s}
+.reel{width:min(36vw,43vh);aspect-ratio:3/4;background:var(--panel);border:4px solid var(--line);border-radius:22px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 60px #0008;transition:border-color .3s,transform .3s}
 .reel .lbl{position:absolute;top:10px;left:12px;z-index:2;background:#0b1730cc;color:var(--y);padding:2px 12px;border-radius:99px;font-size:clamp(12px,1.1vw,16px)}
 .reel .pic{flex:1;min-height:0;position:relative;background:#0d1d40;display:flex;align-items:center;justify-content:center}
 .reel .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.reel .ph{font-size:min(14vw,24vh);font-weight:900;color:#2c4a8a}
+.reel .pc .ico{flex:none;line-height:1}
+.reel .ph{white-space:nowrap;font-size:min(14vw,17vh);font-weight:900;color:#2c4a8a}
 .reel .pc{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;text-align:center;gap:2vh;background:linear-gradient(160deg,#1d3a7a,#0f2150)}
 .reel .pc .ico{width:38%;aspect-ratio:1;border-radius:50%;background:var(--y);color:#0b1730;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(7vw,12vh)}
 .reel .pc .pn{font-size:clamp(18px,2.3vw,34px);font-weight:800;line-height:1.2}
@@ -56,7 +57,7 @@ dialog{background:var(--panel);color:var(--ink);border:2px solid var(--line);bor
 dialog::backdrop{background:#000a}
 dialog h3{margin:0 0 6px;color:var(--y)}
 dialog p{margin:4px 0 10px;color:var(--dim);font-size:14px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 textarea{width:100%;height:36vh;background:#0b1730;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:15px/1.6 Consolas,"Microsoft JhengHei",monospace}
 label.ck{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:15px}
 label.ck input{width:20px;height:20px}
@@ -67,6 +68,7 @@ label.ck input{width:20px;height:20px}
 @keyframes pulse{from{transform:scale(.9)}to{transform:scale(1.06)}}
 @media(max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 34vh}body{overflow:auto}aside{border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){#splash.on{animation:none}.reel{transition:none}}
+details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}#chk,#chk2{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -109,9 +111,23 @@ label.ck input{width:20px;height:20px}
   <div class="cols">
     <div><b>出席名單</b>　名字｜照片檔名｜一句話（選填）
       <textarea id="tp" spellcheck="false"></textarea></div>
-    <div><b>獎項</b>　獎品｜捐贈者｜照片檔名｜大獎就寫 *
+    <div><b>獎項</b>　獎品｜照片檔名｜酒寫「酒」、大獎寫「*」
       <textarea id="tz" spellcheck="false"></textarea></div>
   </div>
+  <div class="drow" style="justify-content:flex-start">
+    <button class="sec" id="bimp">匯入設定檔</button><button class="sec" id="bexp">匯出設定檔</button>
+    <input type="file" id="fimp" accept=".json,application/json" hidden>
+  </div>
+  <p id="chk" role="status"></p>
+  <details id="priv"><summary>🔒 捐贈對照（不會顯示在抽獎畫面；投影時請勿打開）</summary>
+    <p>只用來避開「抽到自己捐的」。沒填捐贈者的獎品，感謝名單上的人都不會抽到；確定不用避開的獎品，捐贈者請寫「-」。</p>
+    <div class="cols">
+      <div><b>捐贈對照</b>　獎品｜捐贈者（多人用、分開）<textarea id="td" spellcheck="false"></textarea></div>
+      <div><b>感謝名單</b>　一行一位<textarea id="tg" spellcheck="false"></textarea></div>
+    </div>
+    <p id="chk2"></p>
+  </details>
+  <label class="ck"><input type="checkbox" id="cwine" checked> 第一輪先抽酒（標「酒」的全部抽完，才抽其他獎品）</label>
   <label class="ck"><input type="checkbox" id="cgrand" checked> 大獎（標 * 的）留到最後才抽</label>
   <label class="ck"><input type="checkbox" id="cagain"> 人都抽過了、獎品還有剩時，可以再中第二次</label>
   <div class="drow">
@@ -133,24 +149,24 @@ const DEF = {
     "王凌卿｜drwang-runner.jpg｜半馬第 1 棒・Lindy"
   ].join("\n"),
   prizes: [
-    "台大EMBA 限量設計款周邊大禮包｜執行團隊｜｜",
-    "王大夫一條根 大禮包｜王凌卿 學姐｜drwang-ointment.jpg｜",
-    "Shokz OpenMove 藍芽運動耳機｜待填｜｜",
-    "日本白州威士忌｜待填｜｜*",
-    "ASICS SUPERBLAST 3 TENKA 跑鞋｜115C 新手學長｜｜*"
+    "台大EMBA 限量設計款周邊大禮包｜｜",
+    "王大夫一條根 大禮包｜drwang-ointment.jpg｜",
+    "Shokz OpenMove 藍芽運動耳機｜｜",
+    "日本白州威士忌｜｜酒*",
+    "ASICS SUPERBLAST 3 TENKA 跑鞋｜｜*"
   ].join("\n"),
-  grand: true, again: false
+  donors: "", givers: "", grand: true, again: false
 };
-const KEY = "ntuemba-lottery-v1";
+const KEY = "ntuemba-lottery-v2";
 let S;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const split = l => l.split(/[｜|]/).map(x => x.trim());
 function parseP(t){ return t.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n, img = "", sub = ""] = split(l); return {n, img, sub}; }); }
-function parseZ(t){ return t.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n, by = "", img = "", g = ""] = split(l); return {n, by, img, grand: g.includes("*")}; }); }
+function parseZ(t){ return t.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n, img = "", g = ""] = split(l); return {n, img, grand: g.includes("*"), wine: g.includes("酒")}; }); }
 function load(){
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) { S = null; }
-  if (!S || !S.people) S = {people: DEF.people, prizes: DEF.prizes, grand: DEF.grand, again: DEF.again, log: [], sound: true};
+  if (!S || !S.people) S = {people: DEF.people, prizes: DEF.prizes, donors: DEF.donors, givers: DEF.givers, grand: DEF.grand, again: DEF.again, log: [], sound: true};
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 
@@ -166,11 +182,40 @@ function poolP(){
   const m = Math.min(...all.map(p => wonCount(p.n)));
   return all.filter(p => wonCount(p.n) === m);
 }
+const wineRound = () => S.wine !== false && Z().some(z => z.wine && !prizeUsed(z.n));
+const roundName = () => S.wine === false || !Z().some(z => z.wine) ? "" : wineRound() ? "第一輪 🍶 美酒・" : "第二輪 🎁 好禮・";
 function poolZ(){
   const left = Z().filter(z => !prizeUsed(z.n));
+  if (wineRound()) return left.filter(z => z.wine);
   if (!S.grand) return left;
   const normal = left.filter(z => !z.grand);
   return normal.length ? normal : left;
+}
+/* 避開自己捐的：ban(獎品) = 不能抽到它的人 */
+const key = s => s.replace(/\s+/g, "").replace(/(學長|學姐|學姊)$/, "").toLowerCase();
+const lines = t => (t || "").split("\n").map(l => l.trim()).filter(Boolean);
+function bans(){
+  const all = lines(S.givers).map(key), m = new Map();
+  for (const l of lines(S.donors)) { const [n, by = ""] = split(l); m.set(key(n), by.split(/[、,，]/).map(key).filter(Boolean)); }
+  return n => { const d = m.get(key(n)) || []; if (d.length === 1 && d[0] === "-") return new Set(); return new Set(!d.length || d.includes("?") || d.includes("？") ? [...all, ...d] : d); };
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* 最多還能送出幾項（二分圖配對），用來避免最後剩下的獎品只剩捐的人可以領 */
+function maxMatch(ps, zs, can){
+  const own = new Map();
+  const aug = (z, seen) => ps.some(p => { if (seen.has(p) || !can(p, z)) return false; seen.add(p); if (!own.has(p) || aug(own.get(p), seen)) { own.set(p, z); return true; } return false; });
+  return zs.filter(z => aug(z, new Set())).length;
+}
+function choose(zz, pp){
+  const b = bans(), bz = new Map(Z().map(z => [z.n, b(z.n)]));
+  const can = (p, z) => !(bz.get(z.n) || b(z.n)).has(key(p.n));
+  const left = Z().filter(z => !prizeUsed(z.n)), best = maxMatch(pp, left, can);
+  let any = null;
+  for (const z of shuffle(zz)) for (const p of shuffle(pp.filter(p => can(p, z)))) {
+    any = any || {p, z};
+    if (maxMatch(pp.filter(x => x !== p), left.filter(x => x.n !== z.n), can) === best - 1) return {p, z};
+  }
+  return any;
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const initials = n => n.slice(-2);
@@ -187,7 +232,7 @@ function paintZ(el, z){
   el.querySelector(".pic").innerHTML = z.img ? `<img src="${esc(IMG(z.img))}" alt="">` : card;
   const im = el.querySelector("img"); if (im) im.onerror = () => { el.querySelector(".pic").innerHTML = card; };
   el.querySelector(".nm").textContent = z.n;
-  el.querySelector(".sub").textContent = z.by ? "感謝 " + z.by + " 提供" : " ";
+  el.querySelector(".sub").textContent = z.grand ? "大獎" : " ";
   el.classList.toggle("grand", !!z.grand);
 }
 
@@ -252,14 +297,19 @@ async function draw(personOnly){
   const pp = poolP(), zz = poolZ();
   if (!zz.length && !personOnly) return finish("獎品都抽完了！");
   if (!pp.length) return finish(S.again ? "沒有人可以抽了" : "每個人都抽到了！還有獎品的話，可在「名單與獎項」勾選可再中第二次");
+  const want = personOnly ? [cur.z] : zz;
+  let c = choose(want, pp);
+  if (!c && !personOnly) c = choose(Z().filter(z => !prizeUsed(z.n)), pp);
+  if (!c && S.again) c = choose(want, P().filter(x => !absent(x.n)));
+  if (!c) return finish(personOnly ? "這項獎品目前沒有適合的人，先抽下一項" : "剩下的獎品沒有適合的人可以抽，請到「名單與獎項」調整");
   busy = true; setBtns("spinning"); $("result").innerHTML = "";
-  const z = personOnly ? cur.z : pick(zz), p = pick(pp);
+  const {p, z} = c;
   const big = z.grand && !personOnly;
-  $("round").textContent = big ? `第 ${no()} 棒・大獎！` : `第 ${no()} 棒` + (personOnly ? "・重抽人" : "");
+  $("round").textContent = big ? `${roundName()}第 ${no()} 棒・大獎！` : `${roundName()}第 ${no()} 棒` + (personOnly ? "・重抽人" : "");
   if (big) { $("splash").classList.add("on"); beep(200, .6, "sawtooth", .06); await new Promise(r => setTimeout(r, 1600)); $("splash").classList.remove("on"); }
   const mul = big ? 1.6 : 1;
   const sp = spin($("rp"), P().filter(x => !absent(x.n)), (el, x) => paintP(el, x), p, 2600 * mul);
-  const sz = personOnly ? Promise.resolve() : spin($("rz"), Z().filter(x => !prizeUsed(x.n)), paintZ, z, 4000 * mul);
+  const sz = personOnly ? Promise.resolve() : spin($("rz"), wineRound() ? poolZ() : Z().filter(x => !prizeUsed(x.n)), paintZ, z, 4000 * mul);
   await sp; await sz;
   cur = {p, z};
   fanfare(); confetti(big ? 320 : 160);
@@ -268,8 +318,9 @@ async function draw(personOnly){
 }
 function accept(){
   if (busy || !cur) return;
+  const was = wineRound();
   S.log.push({no: no(), p: cur.p.n, z: cur.z.n, t: Date.now()}); save();
-  $("round").textContent = `交棒給 ${cur.p.n}！請按「開抽」抽下一位`;
+  $("round").textContent = (was && !wineRound() ? "🍶 美酒全部抽完，進入第二輪！" : "") + `交棒給 ${cur.p.n}！請按「開抽」抽下一位`;
   $("result").innerHTML = ""; cur = null; render(); setBtns("idle");
 }
 function markAbsent(){
@@ -299,10 +350,30 @@ $("bcopy").onclick = async () => {
   try { await navigator.clipboard.writeText(txt); $("bcopy").textContent = "已複製！"; } catch(e) { $("bcopy").textContent = "複製失敗"; }
   setTimeout(() => $("bcopy").textContent = "複製得獎名單", 1500);
 };
-$("bset").onclick = () => { $("tp").value = S.people; $("tz").value = S.prizes; $("cgrand").checked = S.grand; $("cagain").checked = S.again; $("dlg").showModal(); };
+/* 設定 */
+function fill(d){ $("tp").value = d.people; $("tz").value = d.prizes; $("td").value = d.donors || ""; $("tg").value = d.givers || ""; $("cwine").checked = d.wine !== false; $("cgrand").checked = d.grand !== false; $("cagain").checked = !!d.again; check(); }
+const form = () => ({people: $("tp").value, prizes: $("tz").value, donors: $("td").value, givers: $("tg").value, wine: $("cwine").checked, grand: $("cgrand").checked, again: $("cagain").checked});
+function check(){
+  const f = form(), p = parseP(f.people), z = parseZ(f.prizes), zk = z.map(x => key(x.n)), pk = p.map(x => key(x.n));
+  const dup = a => [...new Set(a.filter((x, i) => a.indexOf(x) !== i))];
+  const d = lines(f.donors).map(split), known = new Set(d.filter(x => x[1] && !/^[?？]$/.test(x[1])).map(x => key(x[0])));
+  const orphan = d.filter(x => !zk.includes(key(x[0]))).map(x => x[0]);
+  const gk = lines(f.givers).map(key), odd = [...new Set(d.flatMap(x => (x[1] || "").split(/[、,，]/)).map(key))].filter(x => x && !/^[-?？]$/.test(x) && !pk.includes(x) && !gk.includes(x));
+  const m = [`${p.length} 人・${z.length} 項獎品（酒 ${z.filter(x => x.wine).length} 項、大獎 ${z.filter(x => x.grand).length} 項）・${z.filter(x => known.has(key(x.n))).length} 項已有捐贈對照`];
+  if (dup(zk).length) m.push(`⚠ 有 ${dup(zk).length} 項獎品名稱重複，只會抽一次。同樣的獎品要分開抽，請寫成「○○ 1」「○○ 2」`);
+  if (dup(pk).length) m.push(`⚠ 出席名單有 ${dup(pk).length} 個名字重複`);
+  if (orphan.length || odd.length) m.push(`⚠ 捐贈對照有 ${orphan.length + odd.length} 處對不上，細節在下方 🔒 裡`);
+  $("chk").textContent = m.join("\n");
+  $("chk2").textContent = [orphan.length ? "對不到獎項：" + orphan.join("、") : "", odd.length ? "不在出席也不在感謝名單的捐贈者（可能是暱稱）：" + odd.join("、") : ""].filter(Boolean).join("\n");
+}
+["tp", "tz", "td", "tg"].forEach(i => $(i).oninput = check);
+$("bset").onclick = () => { $("priv").open = false; fill(S); $("dlg").showModal(); };
+$("bimp").onclick = () => $("fimp").click();
+$("fimp").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { const d = JSON.parse(await f.text()); if (typeof d.people !== "string" || typeof d.prizes !== "string") throw 0; fill(d); $("chk").textContent += "\n已讀入，按「套用」才會生效"; } catch(x) { $("chk").textContent = "⚠ 這個檔案讀不進來，請確認是抽獎設定檔"; } };
+$("bexp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(form(), null, 1)], {type: "application/json"})); a.download = "抽獎設定_不公開.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
 $("bclose").onclick = () => $("dlg").close();
-$("bapply").onclick = () => { S.people = $("tp").value; S.prizes = $("tz").value; S.grand = $("cgrand").checked; S.again = $("cagain").checked; save(); render(); $("dlg").close(); };
-$("bdef").onclick = () => { $("tp").value = DEF.people; $("tz").value = DEF.prizes; };
+$("bapply").onclick = () => { Object.assign(S, form()); save(); render(); $("dlg").close(); };
+$("bdef").onclick = () => fill(DEF);
 $("breset").onclick = () => { if (confirm("確定清空所有得獎紀錄、從第 1 棒重新開始？")) { S.log = []; save(); render(); cur = null; setBtns("idle"); $("result").innerHTML = ""; $("round").textContent = "準備開抽！按「開抽」或空白鍵"; $("dlg").close(); } };
 
 load(); render(); setBtns("idle");
