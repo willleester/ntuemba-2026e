@@ -869,6 +869,10 @@ const ROSTER = {
   "師長・來賓": ["陳嘉麟院長", "何耕宇執行長", "陳秋萍（CP）", "小哲教練", "李家誠策略長"],
   "贊助學長姐": ["Coco姐（堅持）", "蔡晉暉（安執）", "楊正大（博士）", "林瑟宜（Sarina）", "葉小瑜學姐", "Lindy學姐"]
 };
+/* 沒填表、但 Will 已私下確認的人（12/18）。本人之後若填表，以表單為準。 */
+const MANUAL = { "王禎祥": "不克出席", "杜孟郎": "不克出席", "何耕宇執行長": "不克出席", "楊正大（博士）": "不克出席", "歐士銘": "還不確定", "廖順彬": "還不確定" };
+/* 填過表、但後來改口的人：以 Will 的確認為準，蓋過表單（12/18） */
+const OVERRIDE = { "林瑟宜（Sarina）": "不克出席" };
 (async function () {
   const box = document.getElementById("rsvpStats");
   if (!RSVP.csv) { box.innerHTML = '<p class="lead">報名試算表還沒發布，發布後這裡會顯示即時人數。</p>'; return; }
@@ -876,6 +880,8 @@ const ROSTER = {
     const r = await fetch(RSVP.csv, { cache: "no-store" });
     const rows = parseCSV(await r.text()).slice(1).filter(x => (x[0] || "").trim());
     const by = Object.fromEntries(rows.map(x => [x[0].trim(), { a: (x[1] || "").trim(), d: (x[2] || "").trim() }]));
+    for (const [k, v] of Object.entries(MANUAL)) if (!by[k]) { by[k] = { a: v, d: "" }; rows.push([k, v, "", ""]); }
+    for (const [k, v] of Object.entries(OVERRIDE)) { by[k] = { a: v, d: "" }; const x = rows.find(x => x[0].trim() === k); if (x) { x[1] = v; x[2] = ""; } else rows.push([k, v, "", ""]); }
     const n = f => rows.filter(f).length;
     const yes = n(x => x[1] === "出席"), maybe = n(x => x[1] === "還不確定"), no = n(x => x[1] === "不克出席");
     const veg = n(x => x[1] === "出席" && /素/.test(x[2] || ""));
