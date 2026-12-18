@@ -607,9 +607,6 @@ footer{color:var(--muted);font-size:13px;padding:22px 0 40px}
     <h3 style="margin:22px 0 4px;font-size:18px">即時報名統計</h3>
     <div id="rsvpStats"><p class="lead">讀取中…</p></div>
     <div class="note"><b>不要改表單題目。</b>報名頁是靠這五題（姓名、是否出席、飲食、忌口或過敏、備註）的內部編號送資料，題目一改就會送不進去；要改請先找 Will。</div>
-    <h3 style="margin:22px 0 4px;font-size:18px">來賓邀請狀態</h3>
-    <div class="tw" id="guests"></div>
-    <p class="lead" style="margin-top:8px;font-size:14px">贊助者的邀請與出席，跟上面 F 的贊助者確認清單同步（在試算表更新）；院長、執行長、CP 的狀態由 Will 更新。</p>
   </section>
 
   <section id="merit">
@@ -777,7 +774,7 @@ const BOARD = {
   const COL_C = { "台鐵": "台鐵", "遊覽車": "遊覽車", "住宿": "住宿", "午餐便當": "12/5 午餐", "觀光行程": "觀光行程", "大會報名": "選手確認", "大會物資": "大會物資" };
   const PERSON = {   // [row class, column] → C 段列名或元素
     "m-will|異動登記": "#b", "m-ya|異動登記": "#a", "m-qian|異動登記": "#a", "m-grace|異動登記": "旅行社結算",
-    "m-will|大會報名": "報名異動", "m-will|住宿": "住宿", "m-grace|管院補助": "#g", "m-will|慶功宴": "#guests", "m-ya|慶功宴": "#rsvpStats"
+    "m-will|大會報名": "報名異動", "m-will|住宿": "住宿", "m-grace|管院補助": "#g", "m-will|慶功宴": "#rsvpStats", "m-ya|慶功宴": "#rsvpStats"
   };
   const ONSITE = ["台鐵", "遊覽車", "住宿", "午餐便當", "觀光行程", "大會報名"];
   const back = document.createElement("a");
@@ -870,7 +867,7 @@ const ROSTER = {
   "贊助學長姐": ["Coco姐（堅持）", "蔡晉暉（安執）", "楊正大（博士）", "林瑟宜（Sarina）", "葉小瑜學姐", "Lindy學姐"]
 };
 /* 沒填表、但 Will 已私下確認的人（12/18）。本人之後若填表，以表單為準。 */
-const MANUAL = { "王禎祥": "不克出席", "杜孟郎": "不克出席", "何耕宇執行長": "不克出席", "楊正大（博士）": "不克出席", "歐士銘": "還不確定", "廖順彬": "還不確定" };
+const MANUAL = { "陳嘉麟院長": "出席", "王禎祥": "不克出席", "杜孟郎": "不克出席", "何耕宇執行長": "不克出席", "楊正大（博士）": "不克出席", "歐士銘": "還不確定", "廖順彬": "還不確定" };
 /* 填過表、但後來改口的人：以 Will 的確認為準，蓋過表單（12/18） */
 const OVERRIDE = { "林瑟宜（Sarina）": "不克出席" };
 (async function () {
@@ -895,28 +892,14 @@ const OVERRIDE = { "林瑟宜（Sarina）": "不克出席" };
         Object.entries(ROSTER).map(([g, list]) => { const w = list.filter(k => !by[k]); return w.length ? `<div><b>${g}</b>${w.join("、")}</div>` : ""; }).join("") || "全部都回覆了 🎉"}
         ${maybe ? `<p style="margin:10px 0 4px;font-weight:700">還不確定（私訊確認）</p><div>${Object.keys(by).filter(k => by[k].a === "還不確定").map(esc).join("、")}</div>` : ""}
         ${extra.length ? `<p style="margin:10px 0 4px;font-weight:700">名單外自行填寫（確認身分）</p><div>${extra.map(esc).join("、")}</div>` : ""}
-        <p class="hint" style="margin-top:8px;font-size:12px;color:var(--muted)">桌數估算：出席 ${yes} 人＋還不確定 ${maybe} 人，約 ${[...new Set([Math.ceil(yes / 10), Math.ceil((yes + maybe) / 10)])].join("–")} 桌（每桌 10 人）。忌口與過敏請看報名結果。</p></div>`;
+        <p class="hint" style="margin-top:8px;font-size:12px;color:var(--muted)">桌數估算：出席 ${yes} 人＋還不確定 ${maybe} 人，約 ${[...new Set([Math.ceil(yes / 10), Math.ceil((yes + maybe) / 10)])].join("–")} 桌（每桌 10 人）。忌口與過敏請看報名結果。</p>
+        <p style="margin-top:10px"><a class="go" href="download/2026慶功宴_報名名單.xlsx" download>下載名單表（Excel）</a>
+        <span class="hint" style="font-size:12px;color:var(--muted)">名單表是 Will 更新時整理的，最新人數以上面的即時統計為準。</span></p></div>`;
   } catch (e) { box.innerHTML = '<p class="lead">統計暫時讀不到，請直接看報名結果。</p>'; }
 })();
-/* 慶功宴來賓：院長、執行長、CP 由 Will 更新這裡；贊助者從贊助清單帶入（同一份資料） */
-const GUESTS = [
-  ["陳嘉麟院長", "台大管院院長", "待邀請", "待回覆", ""],
-  ["何耕宇執行長", "", "待邀請", "待回覆", "活動前三天（12/18）再確認"],
-  ["陳秋萍（CP）", "上屆全國E領隊", "待邀請", "待回覆", ""],
-  ["小哲教練", "", "待邀請", "待回覆", ""],
-  ["李家誠", "五福策略長", "待邀請", "待回覆", ""]
-];
-function guestTable(c, g) {
-  const pick = (rows, kind) => { const h = rows[0], f = k => h.findIndex(x => x.includes(k));
-    const iS = f("稱呼"), iI = f("慶功宴"), iA = f("出席");
-    return rows.slice(1).filter(r => (r[0] || "").trim()).map(r => [r[0], [kind, r[iS]].filter(Boolean).join("・"), r[iI] || "待邀請", r[iA] || "待回覆", ""]); };
-  const rows = [["來賓", "稱呼", "邀請", "是否出席", "備註"], ...GUESTS, ...pick(c, "贊助"), ...pick(g, "物資贊助")];
-  return spTable(rows);
-}
 Promise.all([spLoad("cash"), spLoad("goods")]).then(([[c, liveC], [g, liveG]]) => {
   document.getElementById("spCash").innerHTML = spTable(c);
   document.getElementById("spGoods").innerHTML = spTable(g);
-  document.getElementById("guests").innerHTML = guestTable(c, g);
   document.getElementById("spSrc").textContent = liveC && liveG ? "狀態來自贊助者確認清單試算表（即時）。" : "目前顯示 2026/11/25 Will 更新的狀態（試算表還沒發布到網路，這裡不會自動跟著試算表變）。";
 });
 /* 手機版收合：每段拆成標題（.mhead）＋內容（.mbody），手機點標題展開；電腦版兩者都是 display:contents，畫面不變。
