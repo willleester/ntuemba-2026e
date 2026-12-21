@@ -110,7 +110,7 @@ details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 1
     <section class="view" id="v2" hidden>
       <div class="sum" id="zsum"></div>
       <div class="list" id="zlist"></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="sec" id="back1">← 出席名單</button><button class="big" id="to3">開始抽獎 →</button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="sec" id="back1">← 出席名單</button><button class="sec" id="bzadd">＋ 現場加禮物</button><button class="big" id="to3">開始抽獎 →</button></div>
     </section>
     <section class="view" id="v3" hidden>
     <div id="round">準備開抽！按「開抽」或空白鍵</div>
@@ -397,6 +397,20 @@ $("alist").onclick = e => { const b = e.target.closest(".chip"); if (!b) return;
 $("badd").onclick = () => { const n = (prompt("現場加入抽獎的名字") || "").trim().replace(/[｜|]/g, ""); if (!n) return;
   if (P().some(p => p.n === n)) S.off = S.off.filter(x => x !== n); else S.people = S.people.replace(/\s*$/, "") + `\n${n}｜｜現場加入`;
   save(); render(); };
+/* 現場加禮物：自動接下一個編號；捐贈者只存在這台電腦，用來避開，不顯示 */
+$("bzadd").onclick = () => {
+  const n = (prompt("新增的禮物名稱（例如：星巴克禮券）") || "").trim().replace(/[｜|\n]/g, ""); if (!n) return;
+  const q = Math.max(1, Math.min(20, parseInt(prompt(`「${n}」有幾份？`, "1"), 10) || 1));
+  const wineOpen = S.wine !== false && Z().some(z => z.wine) && wineRound();
+  const wine = wineOpen && confirm(`「${n}」是酒嗎？\n\n確定＝放進第一輪美酒一起抽\n取消＝放在第二輪好禮`);
+  const by = (prompt("捐贈者是誰？（可留空）\n只存在這台電腦、不會顯示，用來避免抽到他自己捐的") || "").trim().replace(/[｜|\n]/g, "");
+  const no = Math.max(0, ...Z().map(z => +(z.n.match(/^#(\d+)/) || [0, 0])[1])) + 1;
+  const names = Array.from({length: q}, (_, i) => `#${no} ${n}` + (q > 1 ? `（${i + 1}/${q}）` : ""));
+  S.prizes = S.prizes.replace(/\s*$/, "") + "\n" + names.map(x => `${x}｜｜${wine ? "酒" : ""}`).join("\n");
+  S.donors = (S.donors || "").replace(/\s*$/, "") + "\n" + names.map(x => `${x}｜${by || "-"}`).join("\n");
+  save(); render();
+  alert(`已加入 #${no} ${n}` + (q > 1 ? ` × ${q} 份` : "") + (wine ? "（第一輪美酒）" : ""));
+};
 /* ② 獎品名單：同一種獎品合併成「×數量」 */
 function renderPz(){
   const zs = Z(), base = n => n.replace(/（\d+\/\d+）$/, "").trim(), m = new Map();
