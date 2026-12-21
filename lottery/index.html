@@ -171,7 +171,7 @@ details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 1
   <label class="ck"><input type="checkbox" id="cagain"> 人都抽過了、獎品還有剩時，可以再中第二次</label>
   <div class="drow">
     <button class="sec warn" id="breset">清空紀錄・從頭開始</button>
-    <button class="sec" id="bdef">還原試玩名單</button>
+    <button class="sec" id="bdef">還原預設名單</button>
     <button class="sec" id="bclose">取消</button>
     <button class="big" id="bapply">套用</button>
   </div>
@@ -180,23 +180,13 @@ details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:0 1
 <script>
 {
 const DEF = {
-  people: [
-    "李明倫｜crew-will.jpg｜戈友會會長・晴天",
-    "許雅文｜crew-hsu.jpg｜領隊・玉蝴蝶",
-    "林芊吟｜crew-lin.jpg｜副領隊・芊芊",
-    "盧靜足｜crew-lu.jpg｜財務・Grace",
-    "王凌卿｜drwang-runner.jpg｜半馬第 1 棒・Lindy"
-  ].join("\n"),
-  prizes: [
-    "台大EMBA 限量設計款周邊大禮包｜｜",
-    "王大夫一條根 大禮包｜drwang-ointment.jpg｜",
-    "Shokz OpenMove 藍芽運動耳機｜｜",
-    "日本白州威士忌｜｜酒*",
-    "ASICS SUPERBLAST 3 TENKA 跑鞋｜｜*"
-  ].join("\n"),
-  donors: "", givers: "", grand: true, again: false
+  /* 12/21 正式名單（隊員＋師長・來賓＋贊助學長姐）與獎品；捐贈對照不放網站 */
+  people: "蔡馥冲｜｜全馬\n蔡博任｜｜全馬\n許雅文｜｜全馬\n孫明諒｜｜全馬\n高福遙｜｜全馬\n沈君芳｜｜全馬\n江文興｜｜全馬\n張慧豪｜｜全馬\n徐嘉謙｜｜全馬\n蘇炫旭｜｜全馬\n洪芝晨｜｜全馬\n連倩立｜｜半馬\n王寶慶｜｜半馬\n郭正哲｜｜半馬\n王集祥｜｜半馬\n黃張維｜｜半馬\n王禎祥｜｜半馬\n王凌卿｜｜半馬\n林志文｜｜半馬\n張振營｜｜半馬\n劉恆宇｜｜半馬\n杜正忠｜｜半馬\n盧靜足｜｜樂齡\n郭瑞祥｜｜樂齡\n林清暉｜｜樂齡\n杜孟郎｜｜樂齡\n張璁｜｜樂齡\n王嘉昇｜｜樂齡\n毛小薇｜｜樂齡\n陳輝川｜｜樂齡\n許富得｜｜樂齡\n白文仁｜｜樂齡\n林新德｜｜樂齡\n吳素美｜｜新生\n歐士銘｜｜新生\n許哲豪｜｜新生\n陳柏宇｜｜新生\n陳柏凱｜｜新生\n錢敬絨｜｜新生\n郭耿豪｜｜新生\n呂昇燦｜｜新生\n陳田育｜｜新生\n陳彥甫｜｜新生\n廖苡嘉｜｜新生\n徐樹潭｜｜新生\n王光銳｜｜新生\n梁乃夫｜｜新生\n廖順彬｜｜新生\n高介仲｜｜共融\n高紫萱｜｜共融\n李明倫｜｜工作人員\n林芊吟｜｜工作人員\n陳嘉麟院長｜｜師長・來賓\n胡星陽院長｜｜師長・來賓\n陳秋萍（CP）｜｜師長・來賓\n小哲教練｜｜師長・來賓\n李家誠策略長｜｜師長・來賓\n陳美雲｜｜師長・來賓\n何耕宇執行長｜｜師長・來賓\nCoco姐（堅持）｜｜贊助學長姐\n蔡晉暉（安執）｜｜贊助學長姐\n葉小瑜學姐｜｜贊助學長姐\n楊正大（博士）｜｜贊助學長姐\n林瑟宜（Sarina）｜｜贊助學長姐",
+  off: ["江文興", "徐嘉謙", "郭正哲", "王禎祥", "杜孟郎", "王嘉昇", "歐士銘", "錢敬絨", "廖順彬", "高紫萱", "何耕宇執行長", "楊正大（博士）", "林瑟宜（Sarina）"],
+  prizes: "#1 紅酒｜｜酒\n#2 金門高粱酒｜｜酒\n#3 威士忌 阿貝大瓶｜｜酒\n#4 威士忌 阿貝小瓶（1/2）｜｜酒\n#4 威士忌 阿貝小瓶（2/2）｜｜酒\n#5 波本桶梅酒｜｜酒\n#6 国士無双 梅酒 大吟醸 PREMIUM｜｜酒\n#7 義大利皮埃蒙特聖莊紅酒｜｜酒\n#8 14 代清酒 750ml｜｜酒\n#9 義大利進口氣泡葡萄酒禮盒（2 瓶）｜｜酒\n#10 日本白州威士忌｜｜酒\n#11 日本樽熟成本格梅酒｜｜酒\n#12 月桂冠清酒 2026 年禮盒｜｜酒\n#13 Drinking Roulette｜｜\n#14 Kanari House 開瓶器｜｜\n#15 紅酒杯組｜｜\n#16 大煮鍋｜｜\n#17 牛排鍋｜｜\n#18 保溫瓶（1/3）｜｜\n#18 保溫瓶（2/3）｜｜\n#18 保溫瓶（3/3）｜｜\n#19 雙層玻璃杯｜｜\n#20 義大利香皂｜｜\n#21 Hello Kitty 20 吋行李箱｜｜\n#22 王大夫大禮包｜｜\n#23 好看實用毛巾衣｜｜\n#25 毛巾衣＋隔離霜＋能量膠｜｜\n#26 能量膠補給包＋霓淨思面膜 2 盒＋韓國茶包｜｜\n#27 超能胺基酸柔顏慕斯｜｜\n#28 絲釀燕窩肽 1 盒｜｜\n#29 校園馬 音樂盒（1/2）｜｜\n#29 校園馬 音樂盒（2/2）｜｜\n#30 煙仔虎罐頭／橄欖油 禮盒｜｜\n#31 GREEN HOUSE 辦公椅｜｜\n#32 ASICS SUPERBLAST 3 TENKA 跑鞋｜｜\n#33 L'Étape Sun Moon Lake × deya 聯名運動機能背包｜｜\n#34 Shokz OpenMove 藍芽運動耳機｜｜\n#35 1010 APOTHECARY 沐浴組 聖誕限定款｜｜\n#36 WMF ProfiSelect 餐具 4 件組｜｜\n#37 Theragun Relief 筋膜槍｜｜\n#38 黃崇華教練簽名書《一萬天不休跑》（1/3）｜｜\n#38 黃崇華教練簽名書《一萬天不休跑》（2/3）｜｜\n#38 黃崇華教練簽名書《一萬天不休跑》（3/3）｜｜\n#39 跑超快高爾夫球｜｜\n#40 台日交流賽 內野票（2 張）｜｜\n#41 4 合 1 充電器｜｜",
+  donors: "", givers: "", wine: true, grand: true, again: false
 };
-const KEY = "ntuemba-lottery-v2";
+const KEY = "ntuemba-lottery-v3";
 let S;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -205,7 +195,7 @@ function parseP(t){ return t.split("\n").map(l => l.trim()).filter(Boolean).map(
 function parseZ(t){ return t.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const [n, img = "", g = ""] = split(l); return {n, img, grand: g.includes("*"), wine: g.includes("酒")}; }); }
 function load(){
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) { S = null; }
-  if (!S || !S.people) S = {people: DEF.people, prizes: DEF.prizes, donors: DEF.donors, givers: DEF.givers, grand: DEF.grand, again: DEF.again, log: [], sound: true};
+  if (!S || !S.people) S = {people: DEF.people, prizes: DEF.prizes, donors: DEF.donors, givers: DEF.givers, grand: DEF.grand, again: DEF.again, wine: DEF.wine, off: DEF.off.slice(), log: [], sound: true};
   if (!Array.isArray(S.off)) S.off = [];
   if (![1, 2, 3].includes(S.step)) S.step = 1;
 }
@@ -467,7 +457,7 @@ $("fimp").onchange = async e => { const f = e.target.files[0]; e.target.value = 
 $("bexp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({...form(), off: S.off}, null, 1)], {type: "application/json"})); a.download = "抽獎設定_不公開.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
 $("bclose").onclick = () => $("dlg").close();
 $("bapply").onclick = () => { Object.assign(S, form()); if (pendOff) S.off = pendOff; pendOff = null; save(); render(); $("dlg").close(); };
-$("bdef").onclick = () => { fill(DEF); pendOff = []; };
+$("bdef").onclick = () => { fill(DEF); pendOff = DEF.off.slice(); };
 /* 試玩用：清空得獎紀錄、回到 ① 出席名單；名單、獎品、出席狀態都保留 */
 $("bagain").onclick = () => { if (busy) return; if (!confirm("清空所有得獎紀錄、從第 1 棒重新開始？\n（出席名單和獎品不會動）")) return;
   S.log = []; S.xban = {}; save(); cur = null; setBtns("idle"); $("result").innerHTML = ""; $("round").textContent = "準備開抽！按「開抽」或空白鍵";
